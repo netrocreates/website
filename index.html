@@ -15,14 +15,54 @@
 <script src="/assets/dc-lite.js" defer></script>
 
 <style>
-.nc-float{transform:rotate(-3deg);box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);animation:ncFloat 6s ease-in-out infinite;will-change:transform}
-.nc-float-shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 48%,transparent 60%);background-size:250% 100%;mix-blend-mode:soft-light;animation:ncShine 6s ease-in-out infinite;pointer-events:none}
-.nc-float-shadow{position:absolute;left:14%;right:14%;bottom:0;height:26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(196,22,28,.45),rgba(0,0,0,.55) 45%,transparent 72%);filter:blur(8px);animation:ncShadow 6s ease-in-out infinite;pointer-events:none}
-@keyframes ncFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-22px) rotate(-1.5deg)}}
-@keyframes ncShadow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.78);opacity:.5}}
-@keyframes ncShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
-@media (prefers-reduced-motion: reduce){.nc-float,.nc-float-shine,.nc-float-shadow{animation:none}}
+.nc3d{perspective:1100px;width:100%}
+.nc3d-card{position:relative;aspect-ratio:9/16;width:100%;border-radius:14px;overflow:hidden;background:#EFE9E1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-2deg);transition:transform .25s ease-out;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);will-change:transform}
+.nc3d-l{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.nc3d-bg{transform:translate(calc(var(--px,0) * -6px),calc(var(--py,0) * -5px)) scale(1.04)}
+.nc3d-subwrap{transform:translate(calc(var(--px,0) * 7px),calc(var(--py,0) * 5px))}
+.nc3d-sub{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:nc3dFloat 5.5s ease-in-out infinite;filter:drop-shadow(0 18px 14px rgba(0,0,0,.28))}
+.nc3d-fg{transform:translate(calc(var(--px,0) * 16px),calc(var(--py,0) * 10px)) scale(1.06);transform-origin:50% 100%}
+.nc3d-shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%);background-size:250% 100%;mix-blend-mode:soft-light;animation:nc3dShine 7s ease-in-out infinite;pointer-events:none}
+.nc3d-shadow{position:absolute;left:16%;right:16%;bottom:0;height:24px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(196,22,28,.4),rgba(0,0,0,.55) 45%,transparent 72%);filter:blur(8px);pointer-events:none}
+@keyframes nc3dFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes nc3dShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@media (prefers-reduced-motion: reduce){.nc3d-sub,.nc3d-shine{animation:none}.nc3d-card{transition:none}}
 </style>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0, hover = false, t0 = performance.now();
+  function card(){ return document.querySelector('.nc3d'); }
+  document.addEventListener('pointermove', function(e){
+    var c = card(); if (!c) return;
+    var r = c.getBoundingClientRect();
+    hover = e.clientX > r.left - 120 && e.clientX < r.right + 120 && e.clientY > r.top - 120 && e.clientY < r.bottom + 120;
+    if (hover) { tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2))); ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2))); }
+  }, { passive: true });
+  window.addEventListener('deviceorientation', function(e){
+    if (e.gamma == null) return; hover = true;
+    tx = Math.max(-1, Math.min(1, e.gamma / 25)); ty = Math.max(-1, Math.min(1, ((e.beta || 45) - 45) / 25));
+  }, { passive: true });
+  function loop(now){
+    var c = card();
+    if (c) {
+      var r = c.getBoundingClientRect();
+      if (r.bottom > -100 && r.top < innerHeight + 100) {
+        var t = (now - t0) / 1000;
+        var ax = hover ? tx : Math.sin(t * 0.55) * 0.55;
+        var ay = hover ? ty : Math.cos(t * 0.42) * 0.35;
+        var sc = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight)) * 0.6;
+        cx += (ax - cx) * 0.06; cy += ((ay + sc) - cy) * 0.06;
+        c.style.setProperty('--px', cx.toFixed(3)); c.style.setProperty('--py', cy.toFixed(3));
+        c.style.setProperty('--ry', (cx * 9).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-cy * 7).toFixed(2) + 'deg');
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
 </head>
 <body>
 <template id="dc-tpl">
@@ -567,7 +607,7 @@ html{scroll-behavior:auto}
 </sc-for>
 </ol>
 <div style="margin-top: 140px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 64px; align-items: center">
-<div class="reveal nc-float-wrap" style="max-width: 380px; width: 100%; margin: 0 auto; position: relative; padding-bottom: 46px"><div class="nc-float" style="aspect-ratio: 9 / 16; width: 100%; border-radius: 14px; overflow: hidden; background: #EFE9E1; position: relative"><img src="/media/founder.jpg" alt="Md Abir Hasan, founder of Netro Creates" loading="lazy" width="810" height="1440" style="display: block; width: 100%; height: 100%; object-fit: cover"><span class="nc-float-shine" aria-hidden="true"></span></div><span class="nc-float-shadow" aria-hidden="true"></span></div>
+<div class="reveal nc3d-wrap" style="max-width: 380px; width: 100%; margin: 0 auto; position: relative; padding-bottom: 40px"><div class="nc3d" role="img" aria-label="Md Abir Hasan, founder of Netro Creates, standing out from a crowd"><div class="nc3d-card"><img class="nc3d-l nc3d-bg" src="/media/founder-bg.jpg" alt="" width="810" height="1440" loading="lazy"><div class="nc3d-l nc3d-subwrap"><img class="nc3d-sub" src="/media/founder-subject.webp" alt="" width="810" height="1440" loading="lazy"></div><img class="nc3d-l nc3d-fg" src="/media/founder-front.webp" alt="" width="810" height="1440" loading="lazy"><span class="nc3d-shine" aria-hidden="true"></span></div></div><span class="nc3d-shadow" aria-hidden="true"></span></div>
 <div>
 <div class="reveal" style="font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #FF5A5A">{{t.aEyebrow}}</div>
 <h2 class="reveal d1" style="margin: 16px 0 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.015em">{{t.aTitleA}} <span style="font-style: italic">{{t.aTitleB}}</span></h2>
