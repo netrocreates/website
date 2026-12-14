@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free marketing audit · Netro Creates</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Netro Creates is a Rotterdam marketing agency: promo videos, social media, posters, websites and ads for local businesses. Monthly packages, first month free.">
+<meta property="og:title" content="Free marketing audit · Netro Creates">
+<meta property="og:description" content="Netro Creates is a Rotterdam marketing agency: promo videos, social media, posters, websites and ads for local businesses. Monthly packages, first month free.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>html,body{margin:0;background:#050505}#dc-root{min-height:100vh}</style>
+<script src="/assets/site.js"></script>
+<script src="/assets/dc-lite.js" defer></script>
+</head>
+<body>
+<template id="dc-tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050505}
+a{color:inherit}
+::selection{background:#C4161C;color:#FFFFFF}
+h1,h2{text-shadow:0 0 22px rgba(255,236,226,0.32);text-wrap:balance}
+.btn{transition:background-color .4s cubic-bezier(.22,1,.36,1),color .4s cubic-bezier(.22,1,.36,1)}
+.btn-w:hover{background-color:#C4161C !important;color:#FFFFFF !important}
+.btn-r:hover{background-color:#FFFFFF !important;color:#050505 !important}
+.btn-o:hover{background-color:#FFFFFF !important;color:#050505 !important}
+.field{font-family:'Inter',sans-serif;font-size:16px;color:#F2EEE8;background-color:#0B0B0B;border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:14px 16px;width:100%;box-sizing:border-box;transition:border-color .3s}
+.field:focus{outline:none;border-color:#FF5A5A}
+.chip{transition:background-color .3s,border-color .3s,color .3s}
+.chip-on{background-color:#C4161C !important;border-color:#C4161C !important;color:#FFFFFF !important}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.step-in{animation:rise .7s cubic-bezier(.22,1,.36,1)}
+@media (max-width: 720px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.page{padding-top:110px !important;gap:48px !important}
+.card{padding:24px !important}
+.hide-sm{display:none !important}
+}
+@media (prefers-reduced-motion: reduce){.step-in{animation:none}}
+.navlink{position:relative;text-decoration:none}
+.navlink::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.navlink:hover::after,.navlink.is-on::after{transform:scaleX(1)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lang-select:focus-visible,.nav-audit:focus-visible,.navlink:focus-visible{outline:2px solid #FF5A5A;outline-offset:3px}
+.lang-select option{background:#141414;color:#EDE6DE}
+.nav-audit{transition:background-color .3s,transform .3s}
+.nav-audit:hover{transform:translateY(-1px)}
+.nav-red:hover{background-color:#DB2329 !important}
+.nav-cream:hover{background-color:#FFFFFF !important}
+.aud-short{display:none}
+@media (max-width: 1240px){.nav-links{gap:28px !important;margin-left:36px !important}.aud-long{display:none}.aud-short{display:inline}}
+@media (max-width: 980px){.nav-links,.nav-sep{display:none !important}}
+@media (max-width: 720px){.nav-shell{width:calc(100% - 24px) !important;margin:10px auto 0 !important;padding:7px 7px 7px 18px !important}.nav-audit{padding:0 14px !important}}
+.q-opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:0 22px;box-sizing:border-box;font-family:'Inter',sans-serif;font-size:17px;font-weight:500;color:#F2EEE8;background-color:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.14);border-radius:12px;cursor:pointer;text-align:left;transition:background-color .25s,border-color .25s,transform .25s}
+.q-opt:hover{border-color:rgba(255,90,90,0.7);background-color:rgba(196,22,28,0.12);transform:translateY(-1px)}
+.q-opt:focus-visible{outline:2px solid #FF5A5A;outline-offset:3px}
+.q-dot{flex:none;width:12px;height:12px;border-radius:50%}
+.btn-main{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;font-family:'Inter',sans-serif;font-weight:600;font-size:16px;color:#FFFFFF;background-color:#C4161C;border:0;border-radius:12px;cursor:pointer;text-decoration:none;transition:background-color .3s,transform .3s}
+.btn-main:hover{background-color:#DB2329;transform:translateY(-1px)}
+.btn-main:focus-visible,.link-btn:focus-visible{outline:2px solid #FF5A5A;outline-offset:3px}
+.link-btn{background:none;border:0;padding:8px 0;font-family:'Inter',sans-serif;font-size:15px;color:#A9A59F;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.link-btn:hover{color:#F2EEE8}
+.res-row{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,0.1)}
+@media (max-width: 720px){.ck-card{padding:26px 20px !important}.ck-h1{font-size:40px !important}.q-text{font-size:28px !important}}
+/* WhatsApp chat button, bottom-right */
+.wa-fab{position:fixed;right:22px;bottom:22px;z-index:61;display:flex;align-items:center;gap:0;height:56px;min-width:56px;padding:0 15px;box-sizing:border-box;border-radius:999px;background:#1FAF55;color:#fff;text-decoration:none;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.25);transition:background-color .3s,transform .3s,gap .4s cubic-bezier(.22,1,.36,1)}
+.wa-fab .wa-tip{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .45s cubic-bezier(.22,1,.36,1),opacity .3s}
+.wa-fab:hover,.wa-fab:focus-visible{background:#25C462;transform:translateY(-2px);gap:10px}
+.wa-fab:hover .wa-tip,.wa-fab:focus-visible .wa-tip{max-width:180px;opacity:1}
+.wa-fab:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+@media (max-width: 720px){.wa-fab{right:14px;bottom:16px;height:52px;min-width:52px;padding:0 13px}body.has-quickbar .wa-fab{display:none}}
+@media print{.wa-fab{display:none}}
+/* ===== cinematic layer: film grain, lens vignette, shutter intro, follow cursor ===== */
+.cine-grain{position:fixed;inset:-60%;z-index:9998;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px;animation:cineGrain .9s steps(6) infinite}
+@keyframes cineGrain{0%{transform:translate(0,0)}17%{transform:translate(-4%,3%)}33%{transform:translate(3%,-5%)}50%{transform:translate(-6%,-2%)}67%{transform:translate(5%,4%)}83%{transform:translate(-2%,6%)}100%{transform:translate(0,0)}}
+.cine-vignette{position:fixed;inset:0;z-index:9997;pointer-events:none;background:radial-gradient(ellipse 120% 100% at 50% 50%, transparent 58%, rgba(0,0,0,0.42) 100%)}
+.cine-intro{position:fixed;inset:0;z-index:10000;pointer-events:none}
+.cine-intro svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cine-intro b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Newsreader',serif;font-style:italic;font-weight:400;font-size:44px;color:#EDE6DE;letter-spacing:-0.015em;text-shadow:0 0 30px rgba(255,170,150,.45);animation:cineLogo .7s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes cineLogo{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+.cine-cursor{position:fixed;left:0;top:0;z-index:9999;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(255,236,226,0.55);border-radius:50%;pointer-events:none;opacity:0;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;transition:width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),margin .35s cubic-bezier(.22,1,.36,1),background-color .35s,border-color .35s,opacity .3s}
+.cine-cursor.on{opacity:1}
+.cine-cursor.is-link{width:54px;height:54px;margin:-27px 0 0 -27px;background-color:rgba(255,236,226,0.08);border-color:rgba(255,236,226,0.8)}
+.cine-cursor.is-view{width:84px;height:84px;margin:-42px 0 0 -42px;background-color:rgba(196,22,28,0.88);border-color:#C4161C}
+.cine-cursor span{opacity:0;transition:opacity .25s}
+.cine-cursor.is-view span{opacity:1}
+/* scene slates above section titles */
+.slate{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 18px;font-family:'Inter',sans-serif;font-style:normal;font-weight:500;font-size:11px;line-height:1;letter-spacing:.32em;text-transform:uppercase;color:#FF5A5A;text-shadow:none}
+.slate::before,.slate::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+@media (prefers-reduced-motion: reduce){.cine-grain{animation:none}.cine-intro{display:none}}
+@media print{.cine-grain,.cine-vignette,.cine-intro,.cine-cursor{display:none}}
+</style>
+</helmet>
+<div lang="{{lang}}" style="width: 100%; min-height: 100%; background-color: #050505; background-image: radial-gradient(120% 60% at 50% -10%, rgba(196,22,28,0.45), rgba(5,5,5,0) 60%), radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1.3px); background-size: 100% 100%, 28px 28px; color: #F2EEE8; font-family: 'Inter', system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased">
+
+<!-- Navigation -->
+<div style="position: sticky; top: 0; z-index: 50; height: 0">
+<div class="nav-shell" style="width: min(calc(100% - 32px), 1060px); box-sizing: border-box; margin: 24px auto 0; padding: 7px 7px 7px 28px; min-height: 60px; display: flex; align-items: center; gap: 12px; background-color: rgba(38,38,38,0.86); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 30px rgba(0,0,0,0.3)">
+<a href="/" aria-label="Netro Creates, home" style="flex: none; text-decoration: none; font-family: 'Newsreader', serif; font-style: italic; font-size: 30px; line-height: 1; letter-spacing: -0.015em; color: #EDE6DE">Netro Creates.</a>
+<nav class="nav-links" aria-label="Main" style="display: flex; gap: 36px; align-items: center; margin-left: 52px; font-size: 15px; font-weight: 400; letter-spacing: 0.005em; color: rgba(255,240,234,0.78); white-space: nowrap">
+<a class="navlink" href="/#services">{{nv.services}}</a>
+<a class="navlink" href="/#work">{{nv.work}}</a>
+<a class="navlink" href="/#packages">{{nv.packages}}</a>
+<a class="navlink" href="contact.html">{{nv.contact}}</a>
+</nav>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 4px">
+<a class="btn nav-audit nav-cream" href="contact.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 46px; box-sizing: border-box; background-color: #EFEBE5; color: #161616; padding: 0 22px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap"><span>{{nv.touch}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<span class="nav-sep" aria-hidden="true" style="width: 1px; height: 24px; background-color: rgba(255,255,255,0.14); margin: 0 6px 0 10px"></span>
+<label style="position: relative; display: inline-flex; align-items: center; margin-left: 4px"><span class="sr-only">Language</span>
+<select class="lang-select" aria-label="Language" value="{{lang}}" onChange="{{setLang}}" style="-webkit-appearance: none; appearance: none; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; padding: 0 30px 0 14px; min-height: 44px; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; background-color: rgba(255,255,255,0.04); color: #EDE6DE; cursor: pointer">
+<option value="en">EN</option>
+<option value="nl">NL</option>
+<option value="de">DE</option>
+<option value="fr">FR</option>
+<option value="es">ES</option>
+</select>
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#EDE6DE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 11px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
+</label>
+</div>
+</div>
+</div>
+
+<main class="wrap page" style="max-width: 760px; margin: 0 auto; padding: 160px 40px 120px; min-height: calc(100vh - 80px); box-sizing: border-box">
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{true}}">
+<div class="step-in" style="text-align: center">
+<div style="font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #FF5A5A">{{t.eyebrow}}</div>
+<h1 class="ck-h1" style="margin: 18px 0 20px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(44px, 6vw, 76px); line-height: 1.02; letter-spacing: -0.02em">{{t.h1a}} <span style="font-style: italic">{{t.h1b}}</span></h1>
+<p style="margin: 0 auto; max-width: 520px; font-size: 19px; font-weight: 300; color: #CFCBC5">{{t.sub}}</p>
+<button type="button" class="btn-main" onClick="{{start}}" style="margin-top: 36px">{{t.start}} <span aria-hidden="true">→</span></button>
+<div style="margin-top: 22px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; font-size: 14px; color: #8E8A85">
+<sc-for list="{{trust}}" as="x" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{x}}</span></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isQuestion}}" hint-placeholder-val="{{false}}">
+<div class="ck-card step-in" style="background-color: rgba(14,14,14,0.92); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 40px; box-shadow: 0 40px 100px rgba(0,0,0,0.55)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #8E8A85"><span>{{qOf}}</span><button type="button" class="link-btn" onClick="{{back}}" style="font-size: 13px; letter-spacing: 0.04em; text-transform: none">← {{t.back}}</button></div>
+<div style="margin-top: 14px; height: 4px; border-radius: 4px; background-color: rgba(255,255,255,0.08); overflow: hidden"><div style="height: 100%; width: {{pct}}; background-color: #C4161C; border-radius: 4px; transition: width .5s cubic-bezier(.22,1,.36,1)"></div></div>
+<h2 class="q-text" style="margin: 34px 0 12px; font-family: 'Newsreader', serif; font-weight: 400; font-size: 36px; line-height: 1.12">{{q.q}}</h2>
+<p style="margin: 0 0 30px; font-size: 15.5px; font-weight: 300; color: #A9A59F">{{q.why}}</p>
+<div role="group" aria-label="{{q.q}}" style="display: flex; flex-direction: column; gap: 12px">
+<button type="button" class="q-opt" onClick="{{ansYes}}"><span class="q-dot" style="background-color: #3FB37F"></span>{{t.yes}}</button>
+<button type="button" class="q-opt" onClick="{{ansSome}}"><span class="q-dot" style="background-color: #E7A33E"></span>{{t.some}}</button>
+<button type="button" class="q-opt" onClick="{{ansNo}}"><span class="q-dot" style="background-color: #E5484D"></span>{{t.no}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isResult}}" hint-placeholder-val="{{false}}">
+<div class="step-in">
+<div class="ck-card" style="background-color: rgba(14,14,14,0.92); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 40px; box-shadow: 0 40px 100px rgba(0,0,0,0.55)">
+<div style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #8E8A85">{{t.scoreLbl}}</div>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 6px"><span style="font-family: 'Newsreader', serif; font-size: 84px; line-height: 1; color: {{bandColor}}">{{score}}</span><span style="font-size: 20px; color: #8E8A85">/ 12</span></div>
+<div style="margin-top: 14px; height: 8px; border-radius: 8px; background-color: rgba(255,255,255,0.08); overflow: hidden"><div style="height: 100%; width: {{scorePct}}; background-color: {{bandColor}}; border-radius: 8px"></div></div>
+<h2 style="margin: 26px 0 8px; font-family: 'Newsreader', serif; font-weight: 400; font-size: 34px; line-height: 1.12">{{bandT}}</h2>
+<p style="margin: 0; font-weight: 300; color: #CFCBC5">{{bandP}}</p>
+<sc-if value="{{hasGaps}}" hint-placeholder-val="{{true}}">
+<h3 style="margin: 32px 0 6px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #FF5A5A">{{t.loseT}}</h3>
+<sc-for list="{{gaps}}" as="g" hint-placeholder-count="3">
+<div class="res-row"><span class="q-dot" style="margin-top: 7px; background-color: {{g.c}}"></span><div><div style="font-weight: 500">{{g.title}}</div><div style="margin-top: 2px; font-size: 15px; font-weight: 300; color: #A9A59F">{{g.fix}}</div></div></div>
+</sc-for>
+</sc-if>
+</div>
+
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px">
+<sc-for list="{{whys}}" as="w" hint-placeholder-count="3">
+<div style="border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 22px; background-color: rgba(255,255,255,0.02)"><div style="font-family: 'Newsreader', serif; font-size: 22px; line-height: 1.15">{{w.t}}</div><div style="margin-top: 8px; font-size: 14.5px; font-weight: 300; color: #A9A59F">{{w.p}}</div></div>
+</sc-for>
+</div>
+
+<div id="audit-form" class="ck-card" style="margin-top: 22px; background: linear-gradient(160deg, rgba(196,22,28,0.22), rgba(14,14,14,0.95) 55%); border: 1px solid rgba(255,90,90,0.28); border-radius: 18px; padding: 40px">
+<h2 style="margin: 0 0 8px; font-family: 'Newsreader', serif; font-weight: 400; font-size: 36px; line-height: 1.1">{{t.formT}}</h2>
+<p style="margin: 0 0 24px; font-weight: 300; color: #CFCBC5">{{t.formP}}</p>
+<form onSubmit="{{submit}}" novalidate="{{true}}" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A9A59F">{{t.fName}}<input class="field" type="text" name="name" autoComplete="name" value="{{f.name}}" onChange="{{setField}}"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A9A59F">{{t.fBiz}}<input class="field" type="text" name="business" autoComplete="organization" value="{{f.business}}" onChange="{{setField}}"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #A9A59F">{{t.fContact}}<input class="field" type="text" name="contact" autoComplete="email" placeholder="{{t.fContactPh}}" value="{{f.contact}}" onChange="{{setField}}"></label>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #A9A59F; cursor: pointer"><input type="checkbox" name="consent" checked="{{f.consent}}" onChange="{{setConsent}}" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #C4161C; flex: none"><span>{{t.consent}} <a href="privacy.html" style="color: #F2EEE8">{{t.privacyLink}}</a>.</span></label>
+<sc-if value="{{showErr}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 0; font-size: 14px; color: #FF8A8A">{{t.err}}</p></sc-if>
+<div><button type="submit" class="btn-main">{{t.send}} <span aria-hidden="true">→</span></button></div>
+</form>
+</div>
+<div style="margin-top: 18px; text-align: center"><button type="button" class="link-btn" onClick="{{restart}}">{{t.again}}</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+<div role="status" class="ck-card step-in" style="text-align: center; background-color: rgba(14,14,14,0.92); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 56px 40px">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FF5A5A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
+<h2 style="margin: 22px 0 10px; font-family: 'Newsreader', serif; font-weight: 400; font-size: 44px; line-height: 1.05">{{doneT}}</h2>
+<p style="margin: 0 auto; max-width: 460px; font-weight: 300; color: #CFCBC5">{{doneP}}</p>
+<div style="margin-top: 30px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap">
+<a class="btn-main" href="/#packages">{{t.seePk}}</a>
+<a class="btn btn-o" href="/" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; text-decoration: none; color: #F2EEE8">{{t.home}}</a>
+</div>
+</div>
+</sc-if>
+
+</main>
+
+<footer style="border-top: 1px solid rgba(255,255,255,0.08)">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 26px 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #8E8A85">
+<span>© 2026 Netro Creates<span data-site="reg"></span></span>
+<a href="privacy.html">{{t.privacy}}</a>
+</div>
+</footer>
+</div>
+</template>
+<noscript><p style="color:#fff;font-family:sans-serif;padding:40px">Please turn on JavaScript to view this website.</p></noscript>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+_cine() {
+  // Cinematic layer, added once per page outside the re-rendered template:
+  // film grain, lens vignette, a shutter that opens on load, and a soft follow cursor (mouse only).
+  if (typeof document === 'undefined' || window.__cineOn) return;
+  window.__cineOn = true;
+  var body = document.body;
+  var mk = function (cls, html) { var el = document.createElement('div'); el.className = cls; el.setAttribute('aria-hidden', 'true'); if (html) el.innerHTML = html; body.appendChild(el); return el; };
+  mk('cine-grain'); mk('cine-vignette');
+  var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (!reduce) {
+    var seen = false; try { seen = sessionStorage.getItem('cineSeen') === '1'; sessionStorage.setItem('cineSeen', '1'); } catch (e) {}
+    // Camera aperture: eight iris blades around a polygon opening that turns and widens to reveal the page.
+    var NS = 'http://www.w3.org/2000/svg';
+    var intro = mk('cine-intro' + (seen ? ' quick' : ''), '');
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '-100 -100 200 200'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    var shade = document.createElementNS(NS, 'path'); shade.setAttribute('fill', '#050505'); shade.setAttribute('fill-rule', 'evenodd');
+    var edges = document.createElementNS(NS, 'path'); edges.setAttribute('fill', 'none'); edges.setAttribute('stroke', 'rgba(255,236,226,0.16)'); edges.setAttribute('stroke-width', '0.35');
+    var rim = document.createElementNS(NS, 'path'); rim.setAttribute('fill', 'none'); rim.setAttribute('stroke', '#C4161C'); rim.setAttribute('stroke-width', '0.5');
+    svg.appendChild(shade); svg.appendChild(edges); svg.appendChild(rim); intro.appendChild(svg);
+    var logo = null; if (!seen) { logo = document.createElement('b'); logo.textContent = 'Netro.'; intro.appendChild(logo); }
+    var N = 8, t0 = 0, hold = seen ? 120 : 950, dur = seen ? 850 : 1300;
+    var draw = function (r, rot) {
+      var pts = [], i, a;
+      for (i = 0; i < N; i++) { a = rot + i * Math.PI * 2 / N; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+      var poly = 'M' + pts.map(function (p) { return p[0].toFixed(2) + ',' + p[1].toFixed(2); }).join('L') + 'Z';
+      shade.setAttribute('d', 'M-400,-400H400V400H-400Z' + poly);
+      var e = '';
+      for (i = 0; i < N; i++) {          // each blade edge runs on past its corner, like real iris leaves
+        var p = pts[i], q = pts[(i + 1) % N], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.sqrt(dx * dx + dy * dy) || 1;
+        e += 'M' + p[0].toFixed(2) + ',' + p[1].toFixed(2) + 'L' + (p[0] - dx / L * 260).toFixed(2) + ',' + (p[1] - dy / L * 260).toFixed(2);
+      }
+      edges.setAttribute('d', e); rim.setAttribute('d', r > 0.2 ? poly : '');
+    };
+    draw(0, 0);
+    var step = function (ts) {
+      if (!t0) t0 = ts;
+      var k = (ts - t0 - hold) / dur; k = k < 0 ? 0 : (k > 1 ? 1 : k);
+      var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      draw(e * 175, -e * 1.2);
+      if (logo) { logo.style.opacity = String(Math.max(0, 1 - k * 3)); if (k > 0.4 && logo.parentNode) { logo.parentNode.removeChild(logo); logo = null; } }
+      rim.setAttribute('stroke-opacity', String(1 - k));
+      if (k < 1) requestAnimationFrame(step); else if (intro.parentNode) intro.parentNode.removeChild(intro);
+    };
+    requestAnimationFrame(step);
+    setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, hold + dur + 1500);
+  }
+  // WhatsApp: a floating chat button on every page, plus any link marked data-wa opens the same chat.
+  // >>> Put your WhatsApp Business number here, international format, digits only (e.g. 31612345678). <<<
+  var WA_NUMBER = String((window.NC_SITE && window.NC_SITE.whatsapp) || '').replace(/\D/g, '');
+  var waMsg = { en: "Hi Netro Creates! I'd like to know more about your marketing packages.", nl: 'Hoi Netro Creates! Ik wil graag meer weten over jullie marketingpakketten.', de: 'Hallo Netro Creates! Ich möchte mehr über Ihre Marketingpakete erfahren.', fr: "Bonjour Netro Creates ! J'aimerais en savoir plus sur vos forfaits marketing.", es: '¡Hola Netro Creates! Me gustaría saber más sobre vuestros paquetes de marketing.' };
+  var waLabel = { en: 'Chat with us', nl: 'Chat met ons', de: 'Chatten Sie mit uns', fr: 'Discutons', es: 'Escríbenos' };
+  var waLink = function () {
+    var l = (document.documentElement.lang || 'en').slice(0, 2);
+    return WA_NUMBER ? 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waMsg[l] || waMsg.en) : 'contact.html';
+  };
+  var fab = document.createElement('a');
+  fab.className = 'wa-fab'; fab.href = waLink(); fab.setAttribute('data-wa', '1'); fab.setAttribute('aria-label', 'WhatsApp');
+  fab.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.6l-.6.7c-.1.2-.1.4 0 .5.8 1.3 1.9 2.3 3.2 2.9.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.3.3.5-.1.8-.6 1.6-1.4 1.9-.7.3-1.6.3-3.3-.4-2.3-1-4-3.1-4.6-4.3-.6-1.1-.5-2.4.1-3.4Z" fill="#fff"/></svg><span class="wa-tip"></span>';
+  body.appendChild(fab);
+  var setTip = function () { var l = (document.documentElement.lang || 'en').slice(0, 2); fab.lastChild.textContent = waLabel[l] || waLabel.en; fab.href = waLink(); };
+  setTip(); fab.addEventListener('mouseenter', setTip); fab.addEventListener('focus', setTip);
+  if (document.querySelector('.quickbar')) body.classList.add('has-quickbar');
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-wa]') : null;
+    if (!a || !WA_NUMBER) return;
+    e.preventDefault(); window.open(waLink(), '_blank', 'noopener');
+  });
+  var fine = false; try { fine = window.matchMedia('(pointer: fine)').matches; } catch (e) {}
+  if (!fine || reduce) return;
+  var label = { en: 'View', nl: 'Bekijk', de: 'Ansehen', fr: 'Voir', es: 'Ver' };
+  var cur = mk('cine-cursor', '<span>View</span>');
+  var span = cur.firstChild;
+  var x = -100, y = -100, cx = -100, cy = -100, raf = 0;
+  var loop = function () { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)'; raf = (Math.abs(x - cx) + Math.abs(y - cy) > 0.3) ? requestAnimationFrame(loop) : 0; };
+  window.addEventListener('mousemove', function (e) { x = e.clientX; y = e.clientY; cur.classList.add('on'); if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
+  document.addEventListener('mouseleave', function () { cur.classList.remove('on'); });
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    var view = t.closest('.wk-item.pos-0, .jr-back, .svc-media');
+    var link = !view && t.closest('a, button, select, label, input, textarea, .q-opt');
+    cur.classList.toggle('is-view', !!view); cur.classList.toggle('is-link', !!link);
+    if (view) { var l = (document.documentElement.lang || 'en').slice(0, 2); span.textContent = label[l] || 'View'; }
+  }, { passive: true });
+}
+_dict() {
+  return {"en": {"privacy": "Privacy policy", "eyebrow": "Free marketing check", "h1a": "Is your marketing bringing you", "h1b": "customers?", "sub": "Answer 6 quick questions with yes or no. You'll see your score straight away, and we'll send you a free audit with simple fixes.", "start": "Start the check", "trust": ["1 minute", "Free", "No obligation"], "qOf": "Question {n} of 6", "back": "Back", "yes": "Yes", "some": "Sometimes", "no": "No", "qs": [["Do people find you on Google Maps when they search nearby?", "Most people pick a place nearby straight from Google Maps.", "Set up and polish your Google profile with photos, hours and reviews."], ["Do you post on Instagram or Facebook every week?", "Regular posts keep you in people's minds and feeds.", "A monthly content plan, posted for you every week."], ["Do you have good photos and videos of your place and products?", "People decide with their eyes. Real photos win over stock pictures.", "A shoot at your place: photos and short videos you can use all month."], ["Does your website work well on a phone?", "Most visitors arrive on a phone and leave fast if it's slow or hard to use.", "A fast, simple website that works on every phone."], ["Do you reply to messages and reviews within a day?", "Quick replies turn questions into bookings and show you care.", "We answer comments and reviews for you, in your tone."], ["Do you know how many customers your posts or ads bring?", "Without numbers you can't tell what works and what wastes money.", "A clear monthly report: what worked, and what we change next."]], "scoreLbl": "Your score", "bands": [["Customers can't easily find you yet.", "Right now you're likely losing customers to places that are easier to find online. The good news: these are quick fixes."], ["You're visible, but missing customers.", "You have a base. A few steady improvements can bring noticeably more people through your door."], ["Strong start. Now let's grow it.", "You're doing a lot right. The next step is doing it every week without it taking your time."]], "loseT": "Where you're losing customers", "whys": [["You run the business.", "We handle the marketing, so you keep your time for customers."], ["One team for everything.", "Photos, video, posts, ads and website, all in one place."], ["First month free.", "One fixed monthly price. Try it first, continue only if you like it."]], "formT": "Get your free audit", "formP": "Leave your details and we'll look at your business online and send you simple, personal fixes. Free, with no obligation.", "fName": "Your name", "fBiz": "Business name", "fContact": "Email or WhatsApp number", "fContactPh": "name@email.com or +31 6…", "consent": "I agree that Netro Creates may contact me about my audit. Read our", "privacyLink": "privacy policy", "err": "Please fill in your name, business and email or WhatsApp, and tick the box.", "send": "Send me my free audit", "again": "Take the check again", "doneT": "Thank you, {name}.", "doneP": "We'll look at {biz} and send your free audit soon. Keep an eye on your inbox or WhatsApp.", "seePk": "See our packages", "home": "Back to homepage", "you": "your business"}, "nl": {"privacy": "Privacybeleid", "eyebrow": "Gratis marketingcheck", "h1a": "Brengt je marketing je", "h1b": "klanten?", "sub": "Beantwoord 6 korte vragen met ja of nee. Je ziet direct je score, en wij sturen je een gratis audit met eenvoudige verbeteringen.", "start": "Start de check", "trust": ["1 minuut", "Gratis", "Vrijblijvend"], "qOf": "Vraag {n} van 6", "back": "Terug", "yes": "Ja", "some": "Soms", "no": "Nee", "qs": [["Vinden mensen je op Google Maps als ze in de buurt zoeken?", "De meeste mensen kiezen een zaak in de buurt direct via Google Maps.", "Je Google-profiel opzetten en verzorgen met foto's, openingstijden en reviews."], ["Post je elke week op Instagram of Facebook?", "Regelmatig posten houdt je in beeld bij mensen.", "Een maandelijkse contentplanning, elke week voor je gepost."], ["Heb je goede foto's en video's van je zaak en producten?", "Mensen kiezen met hun ogen. Echte foto's winnen van stockbeelden.", "Een shoot bij jou op locatie: foto's en korte video's voor de hele maand."], ["Werkt je website goed op een telefoon?", "De meeste bezoekers komen via hun telefoon en haken snel af als het traag of lastig is.", "Een snelle, eenvoudige website die op elke telefoon werkt."], ["Reageer je binnen een dag op berichten en reviews?", "Snel reageren maakt van vragen boekingen en laat zien dat je om klanten geeft.", "Wij beantwoorden reacties en reviews voor je, in jouw toon."], ["Weet je hoeveel klanten je posts of advertenties opleveren?", "Zonder cijfers weet je niet wat werkt en wat geld kost.", "Een helder maandrapport: wat werkte en wat we hierna aanpassen."]], "scoreLbl": "Je score", "bands": [["Klanten vinden je nog niet makkelijk.", "Je loopt nu waarschijnlijk klanten mis aan zaken die online beter te vinden zijn. Goed nieuws: dit is snel te verbeteren."], ["Je bent zichtbaar, maar mist klanten.", "Je hebt een basis. Een paar vaste verbeteringen kunnen merkbaar meer mensen binnenbrengen."], ["Sterke start. Nu laten we het groeien.", "Je doet al veel goed. De volgende stap: het elke week doen zonder dat het je tijd kost."]], "loseT": "Waar je klanten misloopt", "whys": [["Jij runt je zaak.", "Wij doen de marketing, zodat jij je tijd aan klanten besteedt."], ["Eén team voor alles.", "Foto's, video, posts, advertenties en website op één plek."], ["Eerste maand gratis.", "Eén vaste maandprijs. Eerst proberen, alleen doorgaan als je het goed vindt."]], "formT": "Vraag je gratis audit aan", "formP": "Laat je gegevens achter. Wij bekijken je bedrijf online en sturen je eenvoudige, persoonlijke verbeteringen. Gratis en vrijblijvend.", "fName": "Je naam", "fBiz": "Bedrijfsnaam", "fContact": "E-mail of WhatsApp-nummer", "fContactPh": "naam@email.nl of +31 6…", "consent": "Ik ga ermee akkoord dat Netro Creates contact met me opneemt over mijn audit. Lees ons", "privacyLink": "privacybeleid", "err": "Vul je naam, bedrijf en e-mail of WhatsApp in en vink het vakje aan.", "send": "Stuur mijn gratis audit", "again": "Doe de check opnieuw", "doneT": "Bedankt, {name}.", "doneP": "We bekijken {biz} en sturen je gratis audit snel. Houd je inbox of WhatsApp in de gaten.", "seePk": "Bekijk onze pakketten", "home": "Terug naar de homepage", "you": "je bedrijf"}, "de": {"privacy": "Datenschutz", "eyebrow": "Kostenloser Marketing-Check", "h1a": "Bringt Ihr Marketing Ihnen", "h1b": "Kunden?", "sub": "Beantworten Sie 6 kurze Fragen mit Ja oder Nein. Sie sehen sofort Ihr Ergebnis, und wir senden Ihnen ein kostenloses Audit mit einfachen Verbesserungen.", "start": "Check starten", "trust": ["1 Minute", "Kostenlos", "Unverbindlich"], "qOf": "Frage {n} von 6", "back": "Zurück", "yes": "Ja", "some": "Manchmal", "no": "Nein", "qs": [["Finden Leute Sie auf Google Maps, wenn sie in der Nähe suchen?", "Die meisten wählen ein Geschäft in der Nähe direkt über Google Maps.", "Ihr Google-Profil einrichten und pflegen: Fotos, Öffnungszeiten, Bewertungen."], ["Posten Sie jede Woche auf Instagram oder Facebook?", "Regelmäßige Beiträge halten Sie bei den Leuten im Gedächtnis.", "Ein monatlicher Content-Plan, jede Woche für Sie gepostet."], ["Haben Sie gute Fotos und Videos von Ihrem Geschäft und Ihren Produkten?", "Menschen entscheiden mit den Augen. Echte Fotos schlagen Stockbilder.", "Ein Shooting vor Ort: Fotos und kurze Videos für den ganzen Monat."], ["Funktioniert Ihre Website gut auf dem Handy?", "Die meisten Besucher kommen per Handy und gehen schnell, wenn es langsam oder umständlich ist.", "Eine schnelle, einfache Website, die auf jedem Handy funktioniert."], ["Antworten Sie innerhalb eines Tages auf Nachrichten und Bewertungen?", "Schnelle Antworten machen aus Fragen Buchungen und zeigen, dass Ihnen Kunden wichtig sind.", "Wir beantworten Kommentare und Bewertungen für Sie, in Ihrem Ton."], ["Wissen Sie, wie viele Kunden Ihre Beiträge oder Anzeigen bringen?", "Ohne Zahlen wissen Sie nicht, was funktioniert und was Geld kostet.", "Ein klarer Monatsbericht: was funktioniert hat und was wir als Nächstes ändern."]], "scoreLbl": "Ihr Ergebnis", "bands": [["Kunden finden Sie noch nicht leicht.", "Wahrscheinlich verlieren Sie gerade Kunden an Geschäfte, die online leichter zu finden sind. Die gute Nachricht: Das lässt sich schnell beheben."], ["Sie sind sichtbar, verpassen aber Kunden.", "Die Basis steht. Ein paar regelmäßige Verbesserungen können spürbar mehr Leute zu Ihnen bringen."], ["Starker Anfang. Jetzt wachsen wir weiter.", "Sie machen schon vieles richtig. Der nächste Schritt: es jede Woche tun, ohne dass es Ihre Zeit kostet."]], "loseT": "Wo Sie Kunden verlieren", "whys": [["Sie führen Ihr Geschäft.", "Wir übernehmen das Marketing, damit Sie Zeit für Ihre Kunden haben."], ["Ein Team für alles.", "Fotos, Video, Beiträge, Anzeigen und Website aus einer Hand."], ["Erster Monat gratis.", "Ein fester Monatspreis. Erst testen, nur weitermachen, wenn es Ihnen gefällt."]], "formT": "Kostenloses Audit anfordern", "formP": "Hinterlassen Sie Ihre Daten. Wir sehen uns Ihr Unternehmen online an und senden Ihnen einfache, persönliche Verbesserungen. Kostenlos und unverbindlich.", "fName": "Ihr Name", "fBiz": "Name des Unternehmens", "fContact": "E-Mail oder WhatsApp-Nummer", "fContactPh": "name@email.de oder +31 6…", "consent": "Ich bin einverstanden, dass Netro Creates mich zu meinem Audit kontaktiert. Lesen Sie unsere", "privacyLink": "Datenschutzerklärung", "err": "Bitte Namen, Unternehmen und E-Mail oder WhatsApp angeben und das Kästchen ankreuzen.", "send": "Mein kostenloses Audit senden", "again": "Check wiederholen", "doneT": "Danke, {name}.", "doneP": "Wir sehen uns {biz} an und senden Ihr kostenloses Audit bald. Achten Sie auf Ihr Postfach oder WhatsApp.", "seePk": "Unsere Pakete ansehen", "home": "Zur Startseite", "you": "Ihr Unternehmen"}, "fr": {"privacy": "Confidentialité", "eyebrow": "Check marketing gratuit", "h1a": "Votre marketing vous amène-t-il des", "h1b": "clients ?", "sub": "Répondez à 6 questions rapides par oui ou non. Vous voyez votre score tout de suite, et nous vous envoyons un audit gratuit avec des améliorations simples.", "start": "Commencer le check", "trust": ["1 minute", "Gratuit", "Sans engagement"], "qOf": "Question {n} sur 6", "back": "Retour", "yes": "Oui", "some": "Parfois", "no": "Non", "qs": [["Les gens vous trouvent-ils sur Google Maps quand ils cherchent à proximité ?", "La plupart des gens choisissent un commerce proche directement sur Google Maps.", "Créer et soigner votre fiche Google : photos, horaires et avis."], ["Publiez-vous chaque semaine sur Instagram ou Facebook ?", "Publier régulièrement vous garde dans l'esprit des gens.", "Un planning de contenu mensuel, publié pour vous chaque semaine."], ["Avez-vous de bonnes photos et vidéos de votre lieu et de vos produits ?", "On choisit avec les yeux. De vraies photos battent les images de banque.", "Un shooting chez vous : photos et vidéos courtes pour tout le mois."], ["Votre site fonctionne-t-il bien sur téléphone ?", "La plupart des visiteurs arrivent sur téléphone et partent vite si c'est lent ou compliqué.", "Un site rapide et simple qui marche sur tous les téléphones."], ["Répondez-vous aux messages et aux avis en moins d'un jour ?", "Répondre vite transforme les questions en réservations et montre que vous tenez à vos clients.", "Nous répondons aux commentaires et aux avis pour vous, avec votre ton."], ["Savez-vous combien de clients vos publications ou publicités vous apportent ?", "Sans chiffres, impossible de savoir ce qui marche et ce qui coûte de l'argent.", "Un rapport mensuel clair : ce qui a marché et ce que nous changeons ensuite."]], "scoreLbl": "Votre score", "bands": [["Les clients ne vous trouvent pas encore facilement.", "Vous perdez sans doute des clients au profit de commerces plus faciles à trouver en ligne. Bonne nouvelle : cela se corrige vite."], ["Vous êtes visible, mais vous manquez des clients.", "La base est là. Quelques améliorations régulières peuvent amener nettement plus de monde chez vous."], ["Bon départ. Maintenant, on grandit.", "Vous faites déjà beaucoup de choses bien. Prochaine étape : le faire chaque semaine sans y passer votre temps."]], "loseT": "Où vous perdez des clients", "whys": [["Vous gérez votre commerce.", "Nous gérons le marketing, vous gardez votre temps pour vos clients."], ["Une seule équipe pour tout.", "Photos, vidéo, publications, publicités et site, au même endroit."], ["Premier mois offert.", "Un prix mensuel fixe. Essayez d'abord, continuez seulement si ça vous plaît."]], "formT": "Recevez votre audit gratuit", "formP": "Laissez vos coordonnées : nous regardons votre commerce en ligne et vous envoyons des améliorations simples et personnelles. Gratuit et sans engagement.", "fName": "Votre nom", "fBiz": "Nom du commerce", "fContact": "E-mail ou numéro WhatsApp", "fContactPh": "nom@email.fr ou +31 6…", "consent": "J'accepte que Netro Creates me contacte au sujet de mon audit. Lisez notre", "privacyLink": "politique de confidentialité", "err": "Indiquez votre nom, votre commerce et votre e-mail ou WhatsApp, puis cochez la case.", "send": "Recevoir mon audit gratuit", "again": "Refaire le check", "doneT": "Merci, {name}.", "doneP": "Nous regardons {biz} et vous envoyons votre audit gratuit très vite. Surveillez votre boîte mail ou WhatsApp.", "seePk": "Voir nos forfaits", "home": "Retour à l'accueil", "you": "votre commerce"}, "es": {"privacy": "Privacidad", "eyebrow": "Chequeo de marketing gratis", "h1a": "¿Tu marketing te trae", "h1b": "clientes?", "sub": "Responde 6 preguntas rápidas con sí o no. Verás tu puntuación al momento y te enviaremos una auditoría gratis con mejoras sencillas.", "start": "Empezar el chequeo", "trust": ["1 minuto", "Gratis", "Sin compromiso"], "qOf": "Pregunta {n} de 6", "back": "Atrás", "yes": "Sí", "some": "A veces", "no": "No", "qs": [["¿La gente te encuentra en Google Maps cuando busca cerca?", "La mayoría elige un sitio cercano directamente en Google Maps.", "Crear y cuidar tu perfil de Google con fotos, horarios y reseñas."], ["¿Publicas cada semana en Instagram o Facebook?", "Publicar con regularidad te mantiene en la mente de la gente.", "Un plan de contenido mensual, publicado por ti cada semana."], ["¿Tienes buenas fotos y vídeos de tu local y tus productos?", "La gente elige con los ojos. Las fotos reales ganan a las de banco.", "Una sesión en tu local: fotos y vídeos cortos para todo el mes."], ["¿Tu web funciona bien en el móvil?", "La mayoría entra desde el móvil y se va rápido si es lenta o difícil.", "Una web rápida y sencilla que funciona en cualquier móvil."], ["¿Respondes mensajes y reseñas en menos de un día?", "Responder rápido convierte preguntas en reservas y muestra que te importan tus clientes.", "Respondemos comentarios y reseñas por ti, con tu tono."], ["¿Sabes cuántos clientes te traen tus publicaciones o anuncios?", "Sin números no sabes qué funciona y qué te cuesta dinero.", "Un informe mensual claro: qué funcionó y qué cambiamos después."]], "scoreLbl": "Tu puntuación", "bands": [["A los clientes aún les cuesta encontrarte.", "Probablemente estás perdiendo clientes frente a negocios más fáciles de encontrar en internet. La buena noticia: se arregla rápido."], ["Se te ve, pero pierdes clientes.", "Ya tienes una base. Unas pocas mejoras constantes pueden traer bastante más gente a tu negocio."], ["Buen comienzo. Ahora toca crecer.", "Ya haces muchas cosas bien. El siguiente paso: hacerlo cada semana sin que te quite tiempo."]], "loseT": "Dónde pierdes clientes", "whys": [["Tú llevas tu negocio.", "Nosotros llevamos el marketing, y tú dedicas tu tiempo a tus clientes."], ["Un solo equipo para todo.", "Fotos, vídeo, publicaciones, anuncios y web, en un mismo lugar."], ["Primer mes gratis.", "Un precio mensual fijo. Pruébalo primero y sigue solo si te gusta."]], "formT": "Pide tu auditoría gratis", "formP": "Déjanos tus datos: revisamos tu negocio en internet y te enviamos mejoras sencillas y personales. Gratis y sin compromiso.", "fName": "Tu nombre", "fBiz": "Nombre del negocio", "fContact": "Email o número de WhatsApp", "fContactPh": "nombre@email.com o +31 6…", "consent": "Acepto que Netro Creates me contacte sobre mi auditoría. Lee nuestra", "privacyLink": "política de privacidad", "err": "Escribe tu nombre, tu negocio y tu email o WhatsApp, y marca la casilla.", "send": "Enviarme mi auditoría gratis", "again": "Repetir el chequeo", "doneT": "Gracias, {name}.", "doneP": "Revisaremos {biz} y te enviaremos tu auditoría gratis muy pronto. Atento a tu correo o WhatsApp.", "seePk": "Ver nuestros paquetes", "home": "Volver al inicio", "you": "tu negocio"}};
+}
+_navT() {
+  return {
+    en: { services: "Services", work: "Featured Work", packages: "Packages", contact: "Contact", audit: "Get your free marketing audit", auditS: "Free audit", touch: "Get in touch" },
+    nl: { services: "Diensten", work: "Uitgelicht werk", packages: "Pakketten", contact: "Contact", audit: "Vraag je gratis marketingaudit aan", auditS: "Gratis audit", touch: "Neem contact op" },
+    de: { services: "Leistungen", work: "Ausgewählte Arbeiten", packages: "Pakete", contact: "Kontakt", audit: "Kostenloses Marketing-Audit", auditS: "Gratis-Audit", touch: "Kontakt aufnehmen" },
+    fr: { services: "Services", work: "Projets phares", packages: "Forfaits", contact: "Contact", audit: "Votre audit marketing gratuit", auditS: "Audit gratuit", touch: "Nous contacter" },
+    es: { services: "Servicios", work: "Trabajos destacados", packages: "Paquetes", contact: "Contacto", audit: "Tu auditoría de marketing gratis", auditS: "Auditoría gratis", touch: "Contáctanos" }
+  };
+}
+renderVals() {
+  if (!this._cineDone) { this._cineDone = true; var cineSelf = this; setTimeout(function () { try { cineSelf._cine(); } catch (e) {} }, 0); }
+  var self = this;
+  var st = this.state || {};
+  var lang = st.lang || 'en';
+  var all = this._dict();
+  var d = all[lang] || all.en;
+  var stage = st.stage || 'intro';           // intro → question → result → done
+  var qi = st.qi || 0;
+  var ans = st.ans || [];
+  var f = st.f || {};
+  if (!this._h) {
+    var answer = function (v) {
+      var s2 = self.state || {};
+      var a = (s2.ans || []).slice(); var i = s2.qi || 0; a[i] = v;
+      if (i >= 5) self.setState({ ans: a, stage: 'result' }); else self.setState({ ans: a, qi: i + 1 });
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {}
+    };
+    this._h = {
+      setLang: function (e) { self.setState({ lang: e.target.value }); try { document.documentElement.lang = e.target.value; } catch (x) {} },
+      start: function () { self.setState({ stage: 'question', qi: 0, ans: [] }); },
+      back: function () { var i = (self.state || {}).qi || 0; if (i > 0) self.setState({ qi: i - 1 }); else self.setState({ stage: 'intro' }); },
+      ansYes: function () { answer(2); }, ansSome: function () { answer(1); }, ansNo: function () { answer(0); },
+      restart: function () { self.setState({ stage: 'intro', qi: 0, ans: [], showErr: false }); },
+      setField: function (e) { var f2 = Object.assign({}, (self.state || {}).f); f2[e.target.name] = e.target.value; self.setState({ f: f2 }); },
+      setConsent: function (e) { var f2 = Object.assign({}, (self.state || {}).f); f2.consent = !!e.target.checked; self.setState({ f: f2 }); },
+      submit: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        var f2 = (self.state || {}).f || {};
+        var ok = (f2.name || '').trim() && (f2.business || '').trim() && (f2.contact || '').trim().length > 5 && f2.consent;
+        if (!ok) { self.setState({ showErr: true }); return; }
+        try { window.NC_SEND && window.NC_SEND(e.target); } catch (x) {}
+        self.setState({ stage: 'done', showErr: false });
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {}
+      }
+    };
+  }
+  var score = 0; for (var i = 0; i < 6; i++) score += (ans[i] || 0);
+  var band = score <= 4 ? 0 : (score <= 8 ? 1 : 2);
+  var colors = ['#E5484D', '#E7A33E', '#3FB37F'];
+  var gaps = [];
+  d.qs.forEach(function (q, i) { if (ans[i] !== 2) gaps.push({ title: q[0], fix: q[2], c: ans[i] === 1 ? '#E7A33E' : '#E5484D' }); });
+  var q = d.qs[qi] || d.qs[0];
+  return {
+    nv: this._navT()[lang] || this._navT().en,
+    t: d, lang: lang, f: f,
+    isIntro: stage === 'intro', isQuestion: stage === 'question', isResult: stage === 'result', isDone: stage === 'done',
+    trust: d.trust,
+    q: { q: q[0], why: q[1] },
+    qOf: d.qOf.replace('{n}', String(qi + 1)),
+    pct: Math.round((qi + 1) / 6 * 100) + '%',
+    score: String(score), scorePct: Math.round(score / 12 * 100) + '%',
+    bandColor: colors[band], bandT: d.bands[band][0], bandP: d.bands[band][1],
+    gaps: gaps, hasGaps: gaps.length > 0,
+    whys: d.whys.map(function (w) { return { t: w[0], p: w[1] }; }),
+    showErr: !!st.showErr,
+    doneT: d.doneT.replace('{name}', (f.name || '').trim().split(' ')[0] || ''),
+    doneP: d.doneP.replace('{biz}', (f.business || '').trim() || d.you),
+    setLang: this._h.setLang, start: this._h.start, back: this._h.back,
+    ansYes: this._h.ansYes, ansSome: this._h.ansSome, ansNo: this._h.ansNo,
+    restart: this._h.restart, setField: this._h.setField, setConsent: this._h.setConsent, submit: this._h.submit
+  };
+}
+}
+</script>
+</body>
+</html>

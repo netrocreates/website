@@ -1,0 +1,73 @@
+# Admin panel for the Netro Creates website (opens at app.pagescms.org).
+media:
+  input: media
+  output: /media
+
+content:
+  - name: work
+    label: Featured work (videos & photos)
+    type: file
+    path: content/work.json
+    format: json
+    fields:
+      - name: items
+        label: Work items
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title (shown on the website)
+            type: string
+            required: true
+          - name: sector
+            label: Sector
+            type: select
+            required: true
+            options:
+              values:
+                - { value: restaurants, label: "Restaurants & cafés" }
+                - { value: grocery, label: "Grocery" }
+                - { value: beauty, label: "Cosmetics & beauty" }
+                - { value: fitness, label: "Gyms & fitness" }
+                - { value: realestate, label: "Real estate" }
+                - { value: ecommerce, label: "E-commerce" }
+                - { value: hotels, label: "Hotels & events" }
+                - { value: construction, label: "Construction" }
+                - { value: industry, label: "Industry" }
+                - { value: nonprofit, label: "Non-profits" }
+          - name: format
+            label: Type
+            type: select
+            required: true
+            options:
+              values:
+                - { value: short, label: "Short (Reel / TikTok / YouTube Short)" }
+                - { value: long, label: "Long video" }
+          - name: youtube
+            label: YouTube link (paste the full link)
+            type: string
+          - name: photo
+            label: Photo (only if there is no YouTube link)
+            type: image
+          - name: client
+            label: Client name (optional, shown as a small tag)
+            type: string
+
+  - name: site
+    label: Website settings
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: whatsapp
+        label: WhatsApp number (international, e.g. +31 6 12345678)
+        type: string
+      - name: kvk
+        label: KvK number
+        type: string
+      - name: btw
+        label: BTW number
+        type: string
+      - name: heroVideo
+        label: Homepage background video (MP4, under 20 MB)
+        type: file
