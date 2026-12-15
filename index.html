@@ -107,7 +107,8 @@ details[open] summary::after{transform:rotate(45deg)}
 .grain{animation:grain 1.2s steps(4) infinite}
 .blink{animation:blink 1.4s steps(1) infinite}
 .rec-hud{position:fixed;left:24px;bottom:20px;z-index:60;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(5,5,5,0.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.06em;color:rgba(255,236,226,0.8);pointer-events:none;font-variant-numeric:tabular-nums}
-@media (max-width: 720px){.rec-hud{left:12px;bottom:84px;font-size:11px;padding:6px 10px}}
+@media (max-width: 720px){.rec-hud{display:none}}
+@media (max-width: 720px){.nc3d-wrap{max-width:290px !important}}
 .marquee-track{display:flex;width:max-content;animation:marquee 46s linear infinite}
 .hero-paused .blob-a,.hero-paused .blob-b,.hero-paused .blob-c,.hero-paused .grain{animation-play-state:paused}
 /* journey fan, driven by --p (0 stacked, 1 fanned) */
@@ -1039,7 +1040,7 @@ _tick() {
       var run = jr.height - vh; if (run < 1) run = 1;
       var target = vh - jr.top;                       // px scrolled since the section entered
       if (this._js == null || Math.abs(target - this._js) > vh * 3) this._js = target;
-      this._js += (target - this._js) * 0.11;
+      this._js += (target - this._js) * (phone ? 0.35 : 0.11);
       if (Math.abs(target - this._js) > 0.4) this._more = true; else this._js = target;
       ep = this._clamp(this._js / vh);                // entry: 0 → 1 while it rises into view
       jp = this._clamp((this._js - vh) / run);        // pinned run: 0 → 1

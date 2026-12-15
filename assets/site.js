@@ -103,3 +103,28 @@
     '.nc-player-x{position:absolute;top:16px;right:20px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,20,20,.7);color:#fff;font-size:28px;line-height:1;cursor:pointer}';
   document.head.appendChild(css);
 })();
+
+/* Lite mode for phones and touch screens: same design, fewer expensive effects. */
+(function () {
+  try {
+    var mq = window.matchMedia;
+    var lite = (mq && (mq('(max-width: 900px)').matches || mq('(pointer: coarse)').matches));
+    if (lite) document.documentElement.classList.add('nc-lite');
+  } catch (e) {}
+  var css = document.createElement('style');
+  css.textContent =
+    '.nc-lite .cine-grain,.nc-lite .cine-vignette,.nc-lite .cine-cursor,.nc-lite svg.grain{display:none!important}' +
+    '.nc-lite .svc-img::after,.nc-lite .wk-tile::after,.nc-lite .jr-back::before{display:none!important}' +
+    '.nc-lite .rec-hud,.nc-lite .wk-arrow,.nc-lite .nc-wa,.nc-lite [class*="lang"],.nc-lite .mob-bar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
+    '.nc-lite .rec-hud{background:rgba(5,5,5,0.7)!important}' +
+    '.nc-lite .nc3d-l,.nc-lite .end-bg{will-change:auto!important}' +
+    '.nc-lite .nc3d-sub{filter:none!important}' +
+    '.nc-lite .nc3d-shine,.nc-lite .nc-float-shine{display:none!important}' +
+    '.nc-lite .blob-a,.nc-lite .blob-b,.nc-lite .blob-c{animation-duration:30s!important}';
+  (document.head || document.documentElement).appendChild(css);
+})();
+(function () {
+  var css = document.createElement('style');
+  css.textContent = '@media (max-width: 520px){.nav-word{display:none}}';
+  (document.head || document.documentElement).appendChild(css);
+})();
