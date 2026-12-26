@@ -311,9 +311,19 @@ html{scroll-behavior:auto}
 .pl-top{position:relative;z-index:2;margin:0 20px;text-align:center;font-family:'Newsreader',serif;font-weight:400;font-size:clamp(26px,3.2vw,44px);line-height:1.1;letter-spacing:-0.01em;text-shadow:0 0 22px rgba(255,236,226,0.3);transition:opacity .6s}
 .pl-top i{font-style:italic;font-weight:500;color:#E0262E;text-shadow:0 0 22px rgba(224,38,46,0.55),0 0 2px rgba(255,90,90,0.4)}
 .pl-svg{position:relative;z-index:2;display:block;height:min(62vh,560px);aspect-ratio:800 / 1000;width:auto;margin:6px 0 0;overflow:visible;filter:drop-shadow(0 0 30px rgba(255,170,110,0.10))}
-.pl-ph{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.985);transition:opacity 1.4s cubic-bezier(.22,1,.36,1),transform 1.6s cubic-bezier(.22,1,.36,1),filter 1.4s ease}
-.pl-ph.on{opacity:1;transform:none}
-.pl-photo.thirsty .pl-ph.on{filter:saturate(.25) brightness(.55) sepia(.35)}
+.pl-plants,.pl-bob,.pl-pot,.pl-ph{position:absolute;inset:0;width:100%;height:100%}
+.pl-plants{transform-origin:50% 61.5%;animation:plSway2 5.5s ease-in-out infinite}
+@keyframes plSway2{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+.pl-bob{transform-origin:50% 61.5%}
+.pl-bob.bounce{animation:plBounce 1.1s cubic-bezier(.34,1.4,.64,1)}
+@keyframes plBounce{0%{transform:scale(1,1)}25%{transform:scale(1.03,.95)}60%{transform:scale(.99,1.03)}100%{transform:none}}
+.pl-ph{opacity:0;transform-origin:50% 61.5%;transition:filter 1.6s ease,transform 1.6s cubic-bezier(.34,1.3,.64,1)}
+.pl-ph.on{opacity:1}
+.pl-ph.grow{animation:plGrow 1.9s cubic-bezier(.22,1,.36,1) both}
+.pl-ph.out{animation:plOut 1.2s ease both}
+@keyframes plGrow{0%{opacity:0;transform:scale(.55,.35);clip-path:inset(62% 0 0 0);filter:blur(5px) brightness(.8)}35%{opacity:1}70%{transform:scale(1.04,1.06);clip-path:inset(0 0 0 0);filter:none}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes plOut{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(.92,.9);filter:blur(3px)}}
+.pl-photo.thirsty .pl-ph.on{filter:saturate(.2) brightness(.55) sepia(.4);transform:rotate(9deg) scale(.92,.8)}
 .pl-fx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pl-svg *{transition-timing-function:cubic-bezier(.22,1,.36,1)}
 .pl-seg{transition:transform 1.4s}
@@ -717,7 +727,8 @@ _plant() {
   // Real photos of the same pot at five growth stages, aligned so only the plant changes; thirsty = stage 1 dimmed.
   var imgs = '';
   for (var pi = 1; pi <= 5; pi++) imgs += '<img class="pl-ph" src="/media/plant-' + pi + '.webp" alt="" width="800" height="1000" decoding="async">';
-  var svg = '<div class="pl-svg pl-photo thirsty" aria-hidden="true">' + imgs +
+  var svg = '<div class="pl-svg pl-photo thirsty" aria-hidden="true"><div class="pl-plants"><div class="pl-bob">' + imgs + '</div></div>' +
+    '<img class="pl-pot" src="/media/plant-pot.webp" alt="" width="800" height="1000" decoding="async">' +
     '<svg class="pl-fx" viewBox="0 0 800 1000">' +
     '<text x="400" y="782" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="58" letter-spacing="-0.5" fill="rgba(255,255,255,0.92)">Netro.</text>' +
     '<ellipse class="pl-ripple" cx="0" cy="0" rx="40" ry="9" fill="none" stroke="rgba(190,225,255,0.8)" stroke-width="2.4"/>' +
@@ -738,7 +749,13 @@ _plant() {
   var stage = 0, busy = false, finished = false;
   var apply = function () {
     var show = Math.max(0, stage - 1);
-    Array.prototype.forEach.call(phs, function (im, i) { im.classList.toggle('on', i === show); });
+    Array.prototype.forEach.call(phs, function (im, i) {
+      var was = im.classList.contains('on'), on = i === show;
+      im.classList.toggle('on', on);
+      if (on && !was && stage > 0) { im.classList.remove('grow'); void im.offsetWidth; im.classList.add('grow'); }
+      if (!on && was) { im.classList.remove('grow'); im.classList.add('out'); setTimeout(function () { im.classList.remove('out'); }, 1300); }
+    });
+    if (stage > 0) { var bob = q('.pl-bob'); bob.classList.remove('bounce'); void bob.offsetWidth; bob.classList.add('bounce'); }
     photo.classList.toggle('thirsty', stage === 0);
     ov.style.setProperty('--pl-light', (0.07 + stage * 0.045).toFixed(3));
     Array.prototype.forEach.call(dots, function (d, i) { d.classList.toggle('on', i < stage); });
