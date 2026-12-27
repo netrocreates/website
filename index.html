@@ -310,11 +310,7 @@ html{scroll-behavior:auto}
 .pl-skip:focus-visible{outline:2px solid #FF5A5A;outline-offset:3px}
 .pl-top{position:relative;z-index:2;margin:0 20px;text-align:center;font-family:'Newsreader',serif;font-weight:400;font-size:clamp(26px,3.2vw,44px);line-height:1.1;letter-spacing:-0.01em;text-shadow:0 0 22px rgba(255,236,226,0.3);transition:opacity .6s}
 .pl-top i{font-style:italic;font-weight:500;color:#E0262E;text-shadow:0 0 22px rgba(224,38,46,0.55),0 0 2px rgba(255,90,90,0.4)}
-.pl-svg{position:relative;z-index:2;display:block;height:min(62vh,560px);aspect-ratio:800 / 1000;width:auto;margin:6px 0 0;overflow:visible;filter:drop-shadow(0 0 30px rgba(255,170,110,0.10))}
-.pl-ph{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.985);transition:opacity 1.4s cubic-bezier(.22,1,.36,1),transform 1.6s cubic-bezier(.22,1,.36,1),filter 1.4s ease}
-.pl-ph.on{opacity:1;transform:none}
-.pl-photo.thirsty .pl-ph.on{filter:saturate(.25) brightness(.55) sepia(.35)}
-.pl-fx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pl-svg{position:relative;z-index:2;display:block;height:min(58vh,500px);width:auto;margin:6px 0 0;overflow:visible;filter:drop-shadow(0 0 28px rgba(255,170,110,0.10))}
 .pl-svg *{transition-timing-function:cubic-bezier(.22,1,.36,1)}
 .pl-seg{transition:transform 1.4s}
 .pl-trunk{transition:fill 1.4s}.pl-trunk-s{transition:stroke 1.4s}.pl-rib{transition:stroke 1.4s;opacity:.75}
@@ -714,16 +710,53 @@ _plant() {
       '<path class="pl-rib" d="' + rib + '" transform="' + tr + '" fill="none" stroke-width="1.4" stroke-linecap="round"/></g>';
   };
   var br = function (d, w) { return '<path class="pl-trunk-s" d="' + d + '" fill="none" stroke-width="' + w + '" stroke-linecap="round"/>'; };
-  // Real photos of the same pot at five growth stages, aligned so only the plant changes; thirsty = stage 1 dimmed.
-  var imgs = '';
-  for (var pi = 1; pi <= 5; pi++) imgs += '<img class="pl-ph" src="/media/plant-' + pi + '.webp" alt="" width="800" height="1000" decoding="async">';
-  var svg = '<div class="pl-svg pl-photo thirsty" aria-hidden="true">' + imgs +
-    '<svg class="pl-fx" viewBox="0 0 800 1000">' +
-    '<text x="400" y="782" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="58" letter-spacing="-0.5" fill="rgba(255,255,255,0.92)">Netro.</text>' +
-    '<ellipse class="pl-ripple" cx="0" cy="0" rx="40" ry="9" fill="none" stroke="rgba(190,225,255,0.8)" stroke-width="2.4"/>' +
+  var svg = '<svg class="pl-svg" viewBox="60 40 280 470" aria-hidden="true"><defs>' +
+    '<linearGradient id="plPot" x1="0" x2="1"><stop offset="0" stop-color="#5C0A0D"/><stop offset=".25" stop-color="#8E151A"/><stop offset=".45" stop-color="#A41D22"/><stop offset=".7" stop-color="#8A1418"/><stop offset="1" stop-color="#520A0C"/></linearGradient>' +
+    '<linearGradient id="plPotV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(0,0,0,0.12)"/><stop offset=".1" stop-color="rgba(0,0,0,0)"/><stop offset=".8" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,0.18)"/></linearGradient>' +
+    '<linearGradient id="plRim" x1="0" x2="1"><stop offset="0" stop-color="#7A1013"/><stop offset=".45" stop-color="#B82A2E"/><stop offset="1" stop-color="#6E0E11"/></linearGradient>' +
+    '<radialGradient id="plSoil" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#3A281B"/><stop offset="1" stop-color="#160E08"/></radialGradient>' +
+    '<linearGradient id="plBark" x1="0" x2="1"><stop offset="0" stop-color="#2E1C0F"/><stop offset=".45" stop-color="#6E4C2F"/><stop offset="1" stop-color="#2A190D"/></linearGradient>' +
+    '<linearGradient id="plLeafD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7A3F"/><stop offset=".55" stop-color="#1C5229"/><stop offset="1" stop-color="#103A1C"/></linearGradient>' +
+    '<linearGradient id="plLeafM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FA053"/><stop offset=".5" stop-color="#2E7A3A"/><stop offset="1" stop-color="#1D5527"/></linearGradient>' +
+    '<radialGradient id="plFloor"><stop offset="0" stop-color="rgba(255,180,110,0.24)"/><stop offset="1" stop-color="rgba(255,180,110,0)"/></radialGradient>' +
+    '<radialGradient id="plShadow"><stop offset="0" stop-color="rgba(0,0,0,0.9)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>' +
+    '<filter id="plGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>' +
+    '<filter id="plSoft"><feGaussianBlur stdDeviation="3"/></filter>' +
+    '<clipPath id="plPotClip"><path d="M126 356 L134 452 Q137 482 168 482 L232 482 Q263 482 266 452 L274 356 Z"/></clipPath></defs>' +
+    '<ellipse cx="200" cy="488" rx="175" ry="28" fill="url(#plFloor)"/>' +
+    '<ellipse cx="200" cy="484" rx="92" ry="9" fill="url(#plShadow)"/>' +
+    '<ellipse cx="200" cy="482" rx="64" ry="4" fill="rgba(0,0,0,0.7)" filter="url(#plSoft)"/>' +
+    '<path d="M126 356 L134 452 Q137 482 168 482 L232 482 Q263 482 266 452 L274 356 Z" fill="url(#plPot)"/>' +
+    '<path d="M126 356 L134 452 Q137 482 168 482 L232 482 Q263 482 266 452 L274 356 Z" fill="url(#plPotV)"/>' +
+    '<g clip-path="url(#plPotClip)"><rect x="120" y="350" width="160" height="140" filter="url(#plGrain)" opacity=".28"/>' +
+      '' +
+      '' +
+      '<ellipse cx="200" cy="368" rx="80" ry="9" fill="rgba(0,0,0,0.22)" filter="url(#plSoft)"/></g>' +
+    '<ellipse cx="200" cy="356" rx="74" ry="11" fill="url(#plRim)"/>' +
+    '<ellipse cx="200" cy="356.5" rx="66" ry="8" fill="#1A120B"/>' +
+    '<ellipse class="pl-soil" cx="200" cy="358" rx="63" ry="6.5"/>' +
+    '<g><circle cx="176" cy="358" r="2.1" fill="#5A4330"/><circle cx="188" cy="360.5" r="1.5" fill="#4A3524"/><circle cx="214" cy="356.5" r="1.9" fill="#5E4632"/><circle cx="226" cy="360" r="1.4" fill="#4A3524"/><circle cx="240" cy="357.5" r="1.7" fill="#5A4330"/><circle cx="163" cy="357" r="1.3" fill="#4A3524"/></g>' +
+    '<path d="M127 355 A 73 10 0 0 1 273 355" fill="none" stroke="rgba(255,240,200,0.12)" stroke-width="1"/>' +
+    '<text x="200" y="428" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="26" letter-spacing="-0.3" fill="rgba(255,255,255,0.94)" style="text-shadow:none">Netro.</text>' +
+    '<path d="M126 356 A 74 11 0 0 0 274 356 L 270 357.5 A 70 9.5 0 0 1 130 357.5 Z" fill="url(#plRim)"/>' +
+    '<g class="pl-sway"><g class="pl-seg pl-s1" style="transform-origin:200px 356px">' +
+      '<path class="pl-trunk" d="M195.5 359 C 194.5 330, 196.5 300, 197.4 262 L 202.6 262 C 203.5 300, 205.5 330, 204.5 359 Z"/>' +
+      br('M199 318 C 190 306, 178 292, 168 282', 3.6) + br('M201 298 C 212 286, 225 272, 236 262', 3.4) +
+      lf(0, 168, 282, 200, .85, 'm') + lf(0, 236, 262, -22, .85, 'd') + lf(3, 200, 312, 168, .8, 'd') + lf(4, 236, 264, 34, .7, 'm') +
+      '<g class="pl-seg pl-s2" style="transform-origin:200px 262px">' +
+        '<path class="pl-trunk" d="M197.4 264 C 197 240, 198.6 220, 198.9 196 L 201.4 196 C 201.8 220, 203 240, 202.6 264 Z"/>' +
+        br('M199 242 C 190 232, 179 222, 170 214', 3) + br('M201 224 C 210 214, 219 204, 228 196', 2.8) +
+        lf(0, 199, 236, -32, .7, 'd') + lf(2, 170, 214, 206, .9, 'd') + lf(2, 228, 196, -30, .9, 'm') + lf(3, 200, 252, -8, .8, 'm') +
+        '<g class="pl-seg pl-s3" style="transform-origin:200px 196px">' +
+          '<path class="pl-trunk" d="M198.9 198 C 198.6 180, 199.5 160, 199.6 140 L 200.6 140 C 201 160, 201.5 180, 201.4 198 Z"/>' +
+          lf(3, 200, 178, 194, .82, 'm') + lf(4, 200, 162, -42, .8, 'd') + lf(4, 200, 152, 222, .72, 'd') +
+          lf(5, 200, 141, -78, .8, 'm') + lf(5, 200, 143, -112, .66, 'd') +
+          '<circle class="pl-crown" cx="200" cy="120" r="2" fill="none"/>' +
+        '</g></g></g></g>' +
+    '<ellipse class="pl-ripple" cx="0" cy="0" rx="18" ry="4" fill="none" stroke="rgba(190,225,255,0.8)" stroke-width="1.2"/>' +
     '<path class="pl-drop" d="M0 -14 C 6 -4, 9 2, 9 6 A 9 9 0 0 1 -9 6 C -9 2, -6 -4, 0 -14 Z" fill="rgba(180,220,255,0.92)" stroke="rgba(255,255,255,0.7)" stroke-width=".8"/>' +
-    '<g class="pl-splash"><circle r="3.6" fill="rgba(190,225,255,0.9)" opacity="0"/><circle r="2.8" fill="rgba(190,225,255,0.9)" opacity="0"/><circle r="3" fill="rgba(190,225,255,0.9)" opacity="0"/><circle r="3.8" fill="rgba(190,225,255,0.9)" opacity="0"/></g>' +
-    '</svg></div>';
+    '<g class="pl-splash"><circle r="1.8" fill="rgba(190,225,255,0.9)" opacity="0"/><circle r="1.4" fill="rgba(190,225,255,0.9)" opacity="0"/><circle r="1.5" fill="rgba(190,225,255,0.9)" opacity="0"/><circle r="1.9" fill="rgba(190,225,255,0.9)" opacity="0"/></g>' +
+    '</svg>';
   var ov = document.createElement('div');
   ov.className = 'pl-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', T.top.replace(/<[^>]+>/g, ''));
   ov.innerHTML = '<div class="pl-cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" class="pl-skip">' + T.skip + '</button>' +
@@ -733,13 +766,27 @@ _plant() {
   document.body.appendChild(ov);
   var root = document.documentElement, prevOverflow = root.style.overflow; root.style.overflow = 'hidden';
   var q = function (sel) { return ov.querySelector(sel); }, qa = function (sel) { return ov.querySelectorAll(sel); };
-  var photo = q('.pl-photo'), phs = qa('.pl-ph');
+  var s1 = q('.pl-s1'), s2 = q('.pl-s2'), s3 = q('.pl-s3'), soil = q('.pl-soil');
   var drop = q('.pl-drop'), ripple = q('.pl-ripple'), cur = q('.pl-cur'), dots = qa('.pl-dots span'), hint = q('.pl-hint');
   var stage = 0, busy = false, finished = false;
+  var R1 = [9, 6, 3, 1, 0, 0], R2 = [20, 13, 5, 2, 0, 0], R3 = [30, 18, 7, 2, 0, -1];
+  var LEAF = { d: ['#7A5C28', '#5B682B', '#1E5B30'], m: ['#9C7C36', '#798637', '#2F7A3B'] }, RIB = ['#C9A75E', '#A9B060', '#73B86C'];
   var apply = function () {
-    var show = Math.max(0, stage - 1);
-    Array.prototype.forEach.call(phs, function (im, i) { im.classList.toggle('on', i === show); });
-    photo.classList.toggle('thirsty', stage === 0);
+    s1.style.transform = 'rotate(' + R1[stage] + 'deg)'; s2.style.transform = 'rotate(' + R2[stage] + 'deg)'; s3.style.transform = 'rotate(' + R3[stage] + 'deg)';
+    Array.prototype.forEach.call(qa('.pl-trunk'), function (el) { el.style.fill = 'url(#plBark)'; el.style.opacity = stage === 0 ? '.85' : '1'; });
+    Array.prototype.forEach.call(qa('.pl-trunk-s'), function (el) { el.style.stroke = stage === 0 ? '#5A4128' : '#45301B'; });
+    soil.style.fill = stage === 0 ? '#5C4431' : 'url(#plSoil)';
+    var health = stage === 0 ? 0 : (stage === 1 ? 1 : 2);
+    Array.prototype.forEach.call(qa('.pl-leaf'), function (g) {
+      var from = +g.getAttribute('data-from'), dir = +g.getAttribute('data-dir'), tone = g.getAttribute('data-tone');
+      var on = stage >= from, droop = from === 0 ? [30, 14, 0, 0, 0, 0][stage] : 0;
+      g.style.transform = on ? 'rotate(' + (dir * droop) + 'deg) scale(1)' : 'rotate(' + (dir * -28) + 'deg) scale(0)';
+      g.style.opacity = on ? 1 : 0;
+      var hl = from === 0 ? health : 2;
+      g.firstChild.style.fill = LEAF[tone][hl];
+      g.children[1].style.opacity = hl === 2 ? '1' : '0';
+      g.lastChild.style.stroke = RIB[hl];
+    });
     ov.style.setProperty('--pl-light', (0.07 + stage * 0.045).toFixed(3));
     Array.prototype.forEach.call(dots, function (d, i) { d.classList.toggle('on', i < stage); });
   };
@@ -773,10 +820,10 @@ _plant() {
   };
   var impact = function () {
     stage += 1; apply();
-    anim(ripple, [{ opacity: .9, transform: 'translate(400px,612px) scale(.2)' }, { opacity: 0, transform: 'translate(400px,612px) scale(1.7)' }], { duration: 750, easing: 'cubic-bezier(.22,1,.36,1)' });
+    anim(ripple, [{ opacity: .9, transform: 'translate(200px,358px) scale(.2)' }, { opacity: 0, transform: 'translate(200px,358px) scale(1.7)' }], { duration: 750, easing: 'cubic-bezier(.22,1,.36,1)' });
     Array.prototype.forEach.call(splash.children, function (c, i) {
-      var dx = [-34, -15, 17, 36][i], dy = [-30, -46, -42, -26][i];
-      anim(c, [{ opacity: 1, transform: 'translate(400px,606px) scale(1)' }, { opacity: .9, transform: 'translate(' + (400 + dx * .6) + 'px,' + (606 + dy) + 'px) scale(.9)', offset: .45 }, { opacity: 0, transform: 'translate(' + (400 + dx) + 'px,' + (610) + 'px) scale(.5)' }], { duration: 520, easing: 'ease-out' });
+      var dx = [-16, -7, 8, 17][i], dy = [-14, -22, -20, -12][i];
+      anim(c, [{ opacity: 1, transform: 'translate(200px,354px) scale(1)' }, { opacity: .9, transform: 'translate(' + (200 + dx * .6) + 'px,' + (354 + dy) + 'px) scale(.9)', offset: .45 }, { opacity: 0, transform: 'translate(' + (200 + dx) + 'px,' + (356) + 'px) scale(.5)' }], { duration: 520, easing: 'ease-out' });
     });
     cur.innerHTML = '<div class="pl-swap"><div class="pl-name">' + T.names[stage - 1] + '</div></div>';
   };
@@ -786,10 +833,10 @@ _plant() {
     if (stage >= 5) return;
     busy = true; hint.style.visibility = 'hidden';
     var fall = anim(drop, [
-      { opacity: 0, transform: 'translate(400px,40px) scale(1.6,2.3)' },
-      { opacity: 1, transform: 'translate(400px,120px) scale(1.8,2.4)', offset: .15 },
-      { opacity: 1, transform: 'translate(400px,592px) scale(1.9,2.7)', offset: .96 },
-      { opacity: 0, transform: 'translate(400px,606px) scale(2.9,1)' }
+      { opacity: 0, transform: 'translate(200px,48px) scale(.75,1.1)' },
+      { opacity: 1, transform: 'translate(200px,86px) scale(.85,1.15)', offset: .15 },
+      { opacity: 1, transform: 'translate(200px,346px) scale(.9,1.3)', offset: .96 },
+      { opacity: 0, transform: 'translate(200px,354px) scale(1.4,.5)' }
     ], { duration: 640, easing: 'cubic-bezier(.45,0,.85,.5)' });
     fall.finished.then(function () {
       impact();
