@@ -108,6 +108,13 @@ details[open] summary::after{transform:rotate(45deg)}
 .blink{animation:blink 1.4s steps(1) infinite}
 .rec-hud{position:fixed;left:24px;bottom:20px;z-index:60;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(5,5,5,0.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.06em;color:rgba(255,236,226,0.8);pointer-events:none;font-variant-numeric:tabular-nums}
 @media (max-width: 720px){.rec-hud{display:none}}
+/* Phones: the hero curtain without JS. The red frame sticks natively (on the scroll thread) and the next section
+   slides up over it, so it never trails behind the finger. */
+@media (max-width: 720px){
+  .motion-ready section[aria-label="Intro"]{--hh:max(620px, calc(100svh - 28px));height:calc(2 * var(--hh));z-index:1 !important}
+  .motion-ready section[aria-label="Intro"] > .hero-frame{position:sticky !important;top:14px;height:var(--hh) !important;min-height:0 !important}
+  .motion-ready section[aria-label="Intro"] + section{position:relative;z-index:2;margin-top:calc(-1 * max(620px, calc(100svh - 28px)) + 14px);background:#050505;border-radius:22px 22px 0 0;box-shadow:0 -24px 48px rgba(0,0,0,0.55);min-height:max(620px, calc(100svh - 28px))}
+}
 @media (max-width: 720px){.nc3d-wrap{max-width:290px !important}}
 .marquee-track{display:flex;width:max-content;animation:marquee 46s linear infinite}
 .hero-paused .blob-a,.hero-paused .blob-b,.hero-paused .blob-c,.hero-paused .grain{animation-play-state:paused}
@@ -1009,7 +1016,7 @@ _tick() {
   var navEl = r.querySelector('.nav-shell');
   if (navEl) {
     if (live && heroSec) {
-      var visB = g.hs.bottom - 14;     // where the curtain's bottom edge is now
+      var visB = phoneW ? g.hs.bottom - g.hH + 14 : g.hs.bottom - 14;   // phones: the edge of the section sliding over the hero     // where the curtain's bottom edge is now
       var nb = (g.nav && g.nav.bottom) || 90;
       var n = this._clamp((visB - nb - 10) / 220); n = n * n * (3 - 2 * n);
       var W = document.documentElement.clientWidth || window.innerWidth || 1440;
