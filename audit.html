@@ -289,7 +289,7 @@ _cine() {
     e.preventDefault(); window.open(waLink(), '_blank', 'noopener');
   });
   var fine = false; try { fine = window.matchMedia('(pointer: fine)').matches; } catch (e) {}
-  if (!fine || reduce) return;
+  return; // custom circle cursor removed: keep the normal system cursor
   var label = { en: 'View', nl: 'Bekijk', de: 'Ansehen', fr: 'Voir', es: 'Ver' };
   var cur = mk('cine-cursor', '<span>View</span>');
   var span = cur.firstChild;
