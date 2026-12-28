@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:image" content="https://netrocreates.com/assets/icon-512.png">
 <style>html,body{margin:0;background:#050505}#dc-root{min-height:100vh}</style>
+<script src="/assets/film3d.js?v=3" defer></script>
 <script src="/assets/site.js?v=perf6"></script>
 <script src="/assets/dc-lite.js" defer></script>
 
@@ -208,6 +209,11 @@ h1,h2,h3{text-wrap:balance}
 .jf-cell.on .jf-p{color:#F3D9D6}
 .jf-blank .jf-dim{opacity:.2}
 .jf-cell:focus-visible{outline:2px solid #EF4444;outline-offset:4px}
+.jf-gl{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.jr-stick .jr-head{position:relative;z-index:4}
+.gl-on .jf-stage{opacity:0}
+.gl-on .jf-stage .jf-cell{pointer-events:none}
+.jf-glbloom{position:absolute;left:50%;top:50%;width:620px;height:360px;margin:-180px 0 0 -310px;border-radius:50%;background:radial-gradient(closest-side,rgba(220,38,38,0.32),rgba(220,38,38,0) 70%);pointer-events:none;z-index:0;will-change:transform,opacity}
 /* phones: a vertical film strip, frames light up as they reach the middle of the screen */
 @media (max-width: 720px){
   .motion-ready .jr-track{height:auto}
@@ -1068,6 +1074,38 @@ _tick() {
         var dc = Math.abs((cr2.top + cr2.height / 2) - vh * 0.5) / (vh * 0.5);
         focus[mi] = ezj(1 - Math.max(0, dc - 0.12) / 0.5);
       }
+    }
+    // Desktop: the curved WebGL ribbon replaces the flat CSS strip when available.
+    if (live && !phone && !this._film && !this._filmTried && window.NCFilm) {
+      this._filmTried = true;
+      var stickEl = jt.querySelector('.jr-stick');
+      var bloom = document.createElement('div'); bloom.className = 'jf-glbloom'; stickEl.appendChild(bloom);
+      this._film = window.NCFilm.create(stickEl, function () {
+        return Array.prototype.map.call(jt.querySelectorAll('.jf-cell[data-i]'), function (el) {
+          var tt = el.querySelector('.jf-t'), nn = el.querySelector('.jf-n');
+          return { n: nn ? nn.textContent.trim() : '', t: tt ? tt.textContent.replace(/^\s*\d+\s*\/\s*/, '').trim() : '',
+                   p: (el.querySelector('.jf-p') || {}).textContent || '',
+                   icon: Array.prototype.map.call(el.querySelectorAll('.jf-ic path'), function (pp) { return pp.getAttribute('d'); }) };
+        });
+      });
+      if (this._film) {
+        this._bloom = bloom;
+        this._film.el.style.pointerEvents = 'auto'; this._film.el.style.cursor = 'pointer';
+        this._film.el.addEventListener('click', function () { var t = document.getElementById('packages'); if (t) t.scrollIntoView({ behavior: 'smooth' }); });
+      } else bloom.remove();
+    }
+    var glOn = !!(this._film && live && !phone);
+    jt.classList.toggle('gl-on', glOn);
+    if (this._film) this._film.el.style.display = glOn ? '' : 'none';
+    if (this._bloom) this._bloom.style.display = glOn ? '' : 'none';
+    if (glOn) {
+      // active position glides 0 → 1 → 2 with a short hold on each frame
+      var pos3 = Math.min(Math.max(a3 - 0.5, 0), 2), base = Math.min(Math.floor(pos3), 1), fr3 = pos3 - base;
+      var cpos = base + ezj((fr3 - 0.2) / 0.6);
+      this._film.draw(cpos, ezj(ep));
+      this._bloom.style.transform = 'translate3d(' + ((cpos - 1) * Math.min(370, Math.max(260, innerWidth * 0.25)) * 0.4).toFixed(1) + 'px,' + (36 + (cpos - 1) * 14).toFixed(1) + 'px,0)';
+      this._bloom.style.opacity = ezj(ep).toFixed(3);
+      if (jhead) { var he2 = ezj((ep - 0.35) / 0.55); jhead.style.opacity = he2.toFixed(3); jhead.style.transform = 'translateY(' + ((1 - he2) * 24).toFixed(1) + 'px)'; }
     }
     var keyj = live ? (phone ? 'p' : ep.toFixed(4)) + '|' + focus.map(function (v) { return v.toFixed(3); }).join(',') : 'static';
     if (!same('jr', keyj)) {
