@@ -133,7 +133,7 @@
 (function () {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var css =
-    '.nc-leaves{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;contain:strict}' +
+    '.nc-leaves{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;contain:strict}' +
     '.nc-leaf{position:absolute;top:0;left:var(--x);width:var(--s);height:var(--s);opacity:0;will-change:transform,opacity;' +
       'animation:ncFall var(--d) linear var(--del) infinite}' +
     '.nc-leaf>i{display:block;width:100%;height:100%;animation:ncSway var(--sd) ease-in-out var(--del) infinite alternate}' +
@@ -145,7 +145,7 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   // Muted winter palette: frosted charcoal, copper-amber, occasional deep crimson.
-  var tones = ['#6E6C6A', '#7C7976', '#5E5C5A', '#A8743F', '#9A6A3C', '#B07E4A', '#8B1E24', '#A3242B'];
+  var tones = ['#B9B4AD', '#A39E97', '#8E8A85', '#D08C4A', '#C27A3C', '#E0A060', '#B3262D', '#C4161C'];
   var weights = [3, 2, 2, 3, 2, 2, 1, 1];
   var pick = function () {
     var t = 0, tot = weights.reduce(function (a, b) { return a + b; }), r = Math.random() * tot;
@@ -161,18 +161,18 @@
   var build = function () {
     var layer = document.createElement('div');
     layer.className = 'nc-leaves'; layer.setAttribute('aria-hidden', 'true');
-    var n = innerWidth <= 720 ? 10 : 14, html = '';
+    var n = innerWidth <= 720 ? 12 : 18, html = '';
     for (var i = 0; i < n; i++) {
       var d = rnd(12, 25);
       html += '<span class="nc-leaf" style="' +
         '--x:' + rnd(2, 97).toFixed(1) + 'vw;' +
-        '--s:' + rnd(6, 14).toFixed(1) + 'px;' +
+        '--s:' + rnd(9, 17).toFixed(1) + 'px;' +
         '--d:' + d.toFixed(1) + 's;' +
         '--del:-' + rnd(0, d).toFixed(1) + 's;' +            // negative delay: leaves already spread across the screen on load
         '--sd:' + rnd(3.5, 6.5).toFixed(1) + 's;' +
         '--sw:' + rnd(14, 46).toFixed(0) + 'px;' +
-        '--o:' + rnd(0.15, 0.4).toFixed(2) + ';' +
-        '--b:' + (Math.random() < 0.55 ? 0 : rnd(0.4, 1.5)).toFixed(1) + 'px;' +
+        '--o:' + rnd(0.4, 0.75).toFixed(2) + ';' +
+        '--b:' + (Math.random() < 0.7 ? 0 : rnd(0.3, 1)).toFixed(1) + 'px;' +
         '--r:' + rnd(0, 360).toFixed(0) + 'deg;' +
         '--rt:' + (Math.random() < 0.5 ? -1 : 1) * rnd(120, 300).toFixed(0) + 'deg' +
         '"><i>' + leaf(pick()) + '</i></span>';
