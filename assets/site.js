@@ -134,11 +134,11 @@
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var css =
     '.nc-leaves{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;contain:strict}' +
-    '.nc-leaf{position:absolute;top:0;left:var(--x);width:var(--s);height:var(--s);opacity:0;will-change:transform,opacity;' +
+    '.nc-leaf{position:absolute;top:0;left:0;width:var(--s);height:var(--s);opacity:0;will-change:transform,opacity;' +
       'animation:ncFall var(--d) linear var(--del) infinite}' +
     '.nc-leaf>i{display:block;width:100%;height:100%;animation:ncSway var(--sd) cubic-bezier(.37,0,.63,1) var(--del) infinite alternate}' +
     '.nc-leaf svg{display:block;width:100%;height:100%;filter:blur(var(--b));animation:ncSpin var(--d) linear var(--del) infinite}' +
-    '@keyframes ncFall{0%{transform:translate3d(0,-6vh,0);opacity:0}12%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate3d(0,106vh,0);opacity:0}}' +
+    '@keyframes ncFall{0%{transform:translate3d(var(--x0),var(--y0),0);opacity:0}12%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate3d(var(--x1),var(--y1),0);opacity:0}}' +
     '@keyframes ncSway{0%{transform:translate3d(calc(var(--sw) * -1),0,0)}100%{transform:translate3d(var(--sw),0,0)}}' +
     '@keyframes ncSpin{0%{transform:rotate(var(--r))}100%{transform:rotate(calc(var(--r) + var(--rt)))}}' +
     '@media (prefers-reduced-motion: reduce){.nc-leaves{display:none}}';
@@ -158,6 +158,14 @@
       '<path d="M12 4.5V21.5" stroke="rgba(0,0,0,0.35)" stroke-width=".9" fill="none"/></svg>';
   };
 
+  // Each leaf gets its own wind path: from the top, from the left or from the right, always drifting downward.
+  var path = function () {
+    var r = Math.random(), x0, y0, x1, y1;
+    if (r < 0.34) { x0 = rnd(0, 100); y0 = -6; x1 = x0 + rnd(-35, 35); y1 = 106; }
+    else if (r < 0.67) { x0 = -6; y0 = rnd(-5, 65); x1 = 106; y1 = y0 + rnd(25, 60); }
+    else { x0 = 106; y0 = rnd(-5, 65); x1 = -6; y1 = y0 + rnd(25, 60); }
+    return '--x0:' + x0.toFixed(1) + 'vw;--y0:' + y0.toFixed(1) + 'vh;--x1:' + x1.toFixed(1) + 'vw;--y1:' + y1.toFixed(1) + 'vh;';
+  };
   var build = function () {
     var layer = document.createElement('div');
     layer.className = 'nc-leaves'; layer.setAttribute('aria-hidden', 'true');
@@ -165,7 +173,7 @@
     for (var i = 0; i < n; i++) {
       var d = rnd(26, 42);
       html += '<span class="nc-leaf" style="' +
-        '--x:' + rnd(2, 97).toFixed(1) + 'vw;' +
+        path() +
         '--s:' + rnd(9, 17).toFixed(1) + 'px;' +
         '--d:' + d.toFixed(1) + 's;' +
         '--del:-' + rnd(0, d).toFixed(1) + 's;' +            // negative delay: leaves already spread across the screen on load
