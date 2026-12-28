@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:image" content="https://netrocreates.com/assets/icon-512.png">
 <style>html,body{margin:0;background:#050505}#dc-root{min-height:100vh}</style>
-<script src="/assets/site.js?v=leaves4"></script>
+<script src="/assets/site.js?v=perf6"></script>
 <script src="/assets/dc-lite.js" defer></script>
 
 <style>
@@ -974,33 +974,48 @@ _tick() {
   this._more = false;
   var live = !!this._live && !this._reduced();
   var vh = window.innerHeight || 800;
+  // Read every position first, then write styles: one layout per frame instead of one per section.
+  var _hero = r.querySelector('.hero-frame'), _heroSec = _hero ? _hero.parentNode : null;
+  var _ftrack = this._wh && this._wh.closest ? this._wh.closest('.fw-track') : null;
+  var GR = function (el) { return el ? el.getBoundingClientRect() : null; };
+  var g = { hs: GR(_heroSec), hH: _hero ? _hero.offsetHeight : 0, nav: GR(r.querySelector('.nav-shell')), ft: GR(r.querySelector('.fill-text')),
+            jt: GR(this._jt), ftr: GR(_ftrack), eb: GR(r.querySelector('.end-band')) };
+  if (this._wh) { var _st = this._wh.offsetParent; g.stickH = _st && _st.offsetHeight ? _st.offsetHeight : vh; g.whTop = this._wh.offsetTop; g.whH = this._wh.offsetHeight; }
+  // Skip writing styles when a section's values did not change since the last frame.
+  this._k = this._k || {}; var kk = this._k;
+  var same = function (k, v) { if (kk[k] === v) return true; kk[k] = v; return false; };
   // 1. Hero: the frame stays pinned under the menu and rolls up from the bottom like a curtain
   //    (exactly tied to scroll, so scrolling back rolls it down again)
   var hero = r.querySelector('.hero-frame');
   var heroSec = hero ? hero.parentNode : null;
+  var phoneW = (window.innerWidth || 1200) <= 720;
   if (hero) {
-    if (live) {
-      var sr = heroSec.getBoundingClientRect();
-      var H = hero.offsetHeight || 1;
+    // Phones scroll on their own thread; pinning the hero with JS makes it trail a frame behind and feel jerky.
+    if (live && !phoneW) {
+      var sr = g.hs;
+      var H = g.hH || 1;
       var sc = -sr.top; sc = sc < 0 ? 0 : (sc > H ? H : sc);
       var hq = sc / H;
       var side = (Math.min(hq * 1.6, 1) * 2.2).toFixed(2), rad = Math.round(20 + Math.min(hq * 1.6, 1) * 10);
+      if (!same('hero', sc.toFixed(1) + '|' + H)) {
       hero.style.transform = 'translate3d(0,' + sc.toFixed(1) + 'px,0)';
       hero.style.clipPath = 'inset(0% ' + side + '% ' + Math.min(sc, H - 0.5).toFixed(1) + 'px ' + side + '% round ' + rad + 'px)';
       hero.style.visibility = sc >= H - 1 ? 'hidden' : '';
-    } else { hero.style.clipPath = ''; hero.style.transform = ''; hero.style.visibility = ''; }
+      }
+    } else if (!same('hero', 'off')) { hero.style.clipPath = ''; hero.style.transform = ''; hero.style.visibility = ''; }
   }
   // Menu bar: wide and see-through over the hero; as the red curtain rolls up to it,
   // the bar shrinks smoothly into the compact grey pill (and grows back on the way up).
   var navEl = r.querySelector('.nav-shell');
   if (navEl) {
     if (live && heroSec) {
-      var visB = heroSec.getBoundingClientRect().bottom - 14;     // where the curtain's bottom edge is now
-      var nb = navEl.getBoundingClientRect().bottom || 90;
+      var visB = g.hs.bottom - 14;     // where the curtain's bottom edge is now
+      var nb = (g.nav && g.nav.bottom) || 90;
       var n = this._clamp((visB - nb - 10) / 220); n = n * n * (3 - 2 * n);
       var W = document.documentElement.clientWidth || window.innerWidth || 1440;
       var wide = W <= 720 ? W - 24 : (W <= 1100 ? W - 52 : W - 76);
       var compact = W <= 720 ? W - 24 : Math.min(W - 32, 1060);
+      if (!same('nav', n.toFixed(3) + '|' + W)) {
       navEl.style.setProperty('transition', 'background-color .25s, border-color .25s, box-shadow .4s', 'important');
       navEl.style.setProperty('width', (compact + (wide - compact) * n).toFixed(1) + 'px', 'important');
       var cr = Math.round(38 + 2 * n), cg = Math.round(38 - 30 * n), cb = Math.round(38 - 32 * n), ca = (0.86 - 0.7 * n).toFixed(3);
@@ -1008,6 +1023,7 @@ _tick() {
       navEl.style.setProperty('background-image', 'linear-gradient(90deg,rgba(18,3,2,' + (0.6 * n).toFixed(3) + '),rgba(18,3,2,' + (0.1 * n).toFixed(3) + ') 28%,rgba(18,3,2,' + (0.1 * n).toFixed(3) + ') 72%,rgba(18,3,2,' + (0.42 * n).toFixed(3) + '))', 'important');
       navEl.style.setProperty('box-shadow', n > 0.5 ? 'none' : 'inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 30px rgba(0,0,0,0.3)', 'important');
       if (n > 0.5) navEl.classList.add('nav-wide'); else navEl.classList.remove('nav-wide');
+      }
     } else {
       navEl.classList.add('nav-wide');
     }
@@ -1017,11 +1033,11 @@ _tick() {
   if (ft) {
     var words = ft.querySelectorAll('.fw'); var n = words.length;
     if (live && n) {
-      var fr = ft.getBoundingClientRect();
+      var fr = g.ft;
       var start = vh * 0.82, end = vh * 0.38;
       var prog = this._clamp((start - fr.top) / ((start - end) + fr.height));
       var pos = prog * (n + 2);
-      for (var i = 0; i < n; i++) { var o = 0.16 + 0.84 * this._clamp(pos - i); words[i].style.opacity = o.toFixed(3); }
+      if (!same('ft', prog.toFixed(4))) for (var i = 0; i < n; i++) { var o = 0.16 + 0.84 * this._clamp(pos - i); words[i].style.opacity = o.toFixed(3); }
     } else { for (var j = 0; j < n; j++) words[j].style.opacity = '1'; }
   }
   // 3. Journey: one picture rises in, splits into three, flips, and settles as tilted cards.
@@ -1036,15 +1052,16 @@ _tick() {
     var phone = (window.innerWidth || 1200) <= 720;
     var ep = 1, jp = 1;
     if (live && desk) {
-      var jr = jt.getBoundingClientRect();
+      var jr = g.jt;
       var run = jr.height - vh; if (run < 1) run = 1;
       var target = vh - jr.top;                       // px scrolled since the section entered
       if (this._js == null || Math.abs(target - this._js) > vh * 3) this._js = target;
-      this._js += (target - this._js) * (phone ? 0.35 : 0.11);
+      this._js += (target - this._js) * (phone ? 1 : 0.11);   // phones: follow the finger directly, no trailing
       if (Math.abs(target - this._js) > 0.4) this._more = true; else this._js = target;
       ep = this._clamp(this._js / vh);                // entry: 0 → 1 while it rises into view
       jp = this._clamp((this._js - vh) / run);        // pinned run: 0 → 1
     }
+    if (!same('jr', ep.toFixed(4) + '|' + jp.toFixed(4) + '|' + phone)) {
     var ez = function (x) { return x * x * (3 - 2 * x); };
     var sm = function (a, b) { return ez((jp - a) / (b - a) < 0 ? 0 : ((jp - a) / (b - a) > 1 ? 1 : (jp - a) / (b - a))); };
     var e = ez(ep);
@@ -1072,8 +1089,9 @@ _tick() {
       if (fronts[pi]) {
         fronts[pi].style.borderRadius = pi === 0 ? ('14px ' + r0 + ' ' + r0 + ' 14px') : (pi === 2 ? (r0 + ' 14px 14px ' + r0) : r0);
         fronts[pi].style.right = split < 0.02 ? '-1px' : '0px';
-        fronts[pi].style.filter = 'brightness(' + (1 - lift * 0.35).toFixed(3) + ')';
+        fronts[pi].style.filter = phone ? '' : 'brightness(' + (1 - lift * 0.35).toFixed(3) + ')';
       }
+    }
     }
   }
   // 5. Featured Work (pinned): the heading starts huge in the middle of the screen, then shrinks
@@ -1084,20 +1102,20 @@ _tick() {
     var fsubs = ftrack ? ftrack.querySelectorAll('.fw-sub') : [];
     var fstage = ftrack ? ftrack.querySelector('.fw-stage') : null;
     if (live && ftrack && (window.innerWidth || 1200) > 720) {
-      var ftr = ftrack.getBoundingClientRect();
+      var ftr = g.ftr;
       var frun = ftr.height - vh; if (frun < 1) frun = 1;
       var ftarget = vh - ftr.top;                          // px since the section entered the screen
       if (this._ws == null || Math.abs(ftarget - this._ws) > vh * 3) this._ws = ftarget;
       this._ws += (ftarget - this._ws) * 0.12;
       if (Math.abs(ftarget - this._ws) > 0.4) this._more = true; else this._ws = ftarget;
       var fq = this._clamp((this._ws - vh * 0.35) / (vh * 0.65 + frun * 0.85));
+      if (!same('fw', fq.toFixed(4) + '|' + vh)) {
       var ez2 = function (x) { x = x < 0 ? 0 : (x > 1 ? 1 : x); return x * x * (3 - 2 * x); };
       var hq2 = ez2(fq / 0.62);
       var stq = ez2((fq - 0.2) / 0.65);
       var sbq = ez2((fq - 0.62) / 0.3);
-      var stick = wh.offsetParent;
-      var centerY = (stick && stick.offsetHeight ? stick.offsetHeight : vh) / 2;
-      var headMid = wh.offsetTop + wh.offsetHeight / 2;
+      var centerY = g.stickH / 2;
+      var headMid = g.whTop + g.whH / 2;
       var dy = (centerY - headMid) * (1 - hq2);
       wh.style.transformOrigin = '50% 50%';
       wh.style.transform = 'translate3d(0,' + dy.toFixed(1) + 'px,0) scale(' + (2.1 - 1.1 * hq2).toFixed(4) + ')';
@@ -1107,6 +1125,7 @@ _tick() {
         fstage.style.transform = 'translate3d(0,' + ((1 - stq) * vh * 0.55).toFixed(1) + 'px,0) scale(' + (0.92 + 0.08 * stq).toFixed(4) + ')';
         fstage.style.opacity = (0.15 + 0.85 * stq).toFixed(3);
         fstage.style.filter = stq < 0.999 ? 'brightness(' + (0.45 + 0.55 * stq).toFixed(3) + ')' : '';
+      }
       }
     } else {
       wh.style.transform = ''; wh.style.opacity = '';
@@ -1120,12 +1139,14 @@ _tick() {
   if (eb) {
     var ebg = eb.querySelector('.end-bg'), ein = eb.querySelector('.end-in');
     if (live) {
-      var er = eb.getBoundingClientRect();
+      var er = g.eb;
       var ep2 = this._clamp((vh - er.top) / (vh * 0.85));
       var ee = ep2 * ep2 * (3 - 2 * ep2), inv = 1 - ee;
+      if (!same('eb', ep2.toFixed(4))) {
       eb.style.clipPath = 'inset(' + (inv * 9).toFixed(2) + '% ' + (inv * 12).toFixed(2) + '% 0% ' + (inv * 12).toFixed(2) + '% round ' + (6 + inv * 34).toFixed(1) + 'px)';
       if (ebg) ebg.style.transform = 'scale(' + (1.45 - 0.45 * ee).toFixed(4) + ')';
       if (ein) ein.style.transform = 'translate3d(0,' + (inv * 60).toFixed(1) + 'px,0) scale(' + (0.86 + 0.14 * ee).toFixed(4) + ')';
+      }
     } else { eb.style.clipPath = ''; if (ebg) ebg.style.transform = ''; if (ein) ein.style.transform = ''; }
   }
   if (this._more && this._onScroll) this._onScroll();

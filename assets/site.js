@@ -129,63 +129,54 @@
   (document.head || document.documentElement).appendChild(css);
 })();
 
-/* Ambient winter leaves: a fixed, click-through layer of tiny drifting leaf silhouettes (pure CSS animation). */
+/* Ambient winter leaves: a fixed, click-through layer of tiny leaves drifting on the wind.
+   Every leaf gets its own keyframes with plain numbers (no CSS variables inside keyframes),
+   so the browser can run them entirely on the GPU compositor without restyling the page each frame. */
 (function () {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var css =
-    '.nc-leaves{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;contain:strict}' +
-    '.nc-leaf{position:absolute;top:0;left:0;width:var(--s);height:var(--s);opacity:0;will-change:transform,opacity;' +
-      'animation:ncFall var(--d) linear var(--del) infinite}' +
-    '.nc-leaf>i{display:block;width:100%;height:100%;animation:ncSway var(--sd) cubic-bezier(.37,0,.63,1) var(--del) infinite alternate}' +
-    '.nc-leaf svg{display:block;width:100%;height:100%;filter:blur(var(--b));animation:ncSpin var(--d) linear var(--del) infinite}' +
-    '@keyframes ncFall{0%{transform:translate3d(var(--x0),var(--y0),0);opacity:0}12%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate3d(var(--x1),var(--y1),0);opacity:0}}' +
-    '@keyframes ncSway{0%{transform:translate3d(calc(var(--sw) * -1),0,0)}100%{transform:translate3d(var(--sw),0,0)}}' +
-    '@keyframes ncSpin{0%{transform:rotate(var(--r))}100%{transform:rotate(calc(var(--r) + var(--rt)))}}' +
-    '@media (prefers-reduced-motion: reduce){.nc-leaves{display:none}}';
-  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-
-  // Muted winter palette: frosted charcoal, copper-amber, occasional deep crimson.
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  var f = function (x, d) { return x.toFixed(d == null ? 1 : d); };
   var tones = ['#B9B4AD', '#A39E97', '#8E8A85', '#D08C4A', '#C27A3C', '#E0A060', '#B3262D', '#C4161C'];
   var weights = [3, 2, 2, 3, 2, 2, 1, 1];
   var pick = function () {
-    var t = 0, tot = weights.reduce(function (a, b) { return a + b; }), r = Math.random() * tot;
-    for (var i = 0; i < tones.length; i++) { t += weights[i]; if (r < t) return tones[i]; }
+    var t = 0, tot = 0, i; for (i = 0; i < weights.length; i++) tot += weights[i];
+    var r = Math.random() * tot; for (i = 0; i < tones.length; i++) { t += weights[i]; if (r < t) return tones[i]; }
     return tones[0];
   };
-  var rnd = function (a, b) { return a + Math.random() * (b - a); };
   var leaf = function (c) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C17 6 19 11 16.5 16 14.8 19.2 12.8 21 12 22 11.2 21 9.2 19.2 7.5 16 5 11 7 6 12 2Z" fill="' + c + '"/>' +
       '<path d="M12 4.5V21.5" stroke="rgba(0,0,0,0.35)" stroke-width=".9" fill="none"/></svg>';
   };
-
-  // Each leaf gets its own wind path: from the top, from the left or from the right, always drifting downward.
+  // Wind path: in from the top, the left or the right edge, always drifting downward.
   var path = function () {
-    var r = Math.random(), x0, y0, x1, y1;
-    if (r < 0.34) { x0 = rnd(0, 100); y0 = -6; x1 = x0 + rnd(-35, 35); y1 = 106; }
-    else if (r < 0.67) { x0 = -6; y0 = rnd(-5, 65); x1 = 106; y1 = y0 + rnd(25, 60); }
-    else { x0 = 106; y0 = rnd(-5, 65); x1 = -6; y1 = y0 + rnd(25, 60); }
-    return '--x0:' + x0.toFixed(1) + 'vw;--y0:' + y0.toFixed(1) + 'vh;--x1:' + x1.toFixed(1) + 'vw;--y1:' + y1.toFixed(1) + 'vh;';
+    var r = Math.random();
+    if (r < 0.34) { var x = rnd(0, 100); return [x, -6, x + rnd(-35, 35), 106]; }
+    if (r < 0.67) { var y = rnd(-5, 65); return [-6, y, 106, y + rnd(25, 60)]; }
+    var y2 = rnd(-5, 65); return [106, y2, -6, y2 + rnd(25, 60)];
   };
   var build = function () {
-    var layer = document.createElement('div');
-    layer.className = 'nc-leaves'; layer.setAttribute('aria-hidden', 'true');
-    var n = innerWidth <= 720 ? 12 : 18, html = '';
+    var lite = document.documentElement.classList.contains('nc-lite') || innerWidth <= 900;
+    var n = lite ? 9 : 18, css = '', html = '';
+    css += '.nc-leaves{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;contain:strict}' +
+      '.nc-leaf{position:absolute;top:0;left:0;opacity:0;will-change:transform,opacity;animation-timing-function:linear;animation-iteration-count:infinite}' +
+      '.nc-leaf>i{display:block;width:100%;height:100%;will-change:transform;animation-timing-function:cubic-bezier(.37,0,.63,1);animation-iteration-count:infinite;animation-direction:alternate}' +
+      '.nc-leaf svg{display:block;width:100%;height:100%;will-change:transform;animation-timing-function:linear;animation-iteration-count:infinite}' +
+      '@media (prefers-reduced-motion: reduce){.nc-leaves{display:none}}';
     for (var i = 0; i < n; i++) {
-      var d = rnd(26, 42);
-      html += '<span class="nc-leaf" style="' +
-        path() +
-        '--s:' + rnd(9, 17).toFixed(1) + 'px;' +
-        '--d:' + d.toFixed(1) + 's;' +
-        '--del:-' + rnd(0, d).toFixed(1) + 's;' +            // negative delay: leaves already spread across the screen on load
-        '--sd:' + rnd(7, 11).toFixed(1) + 's;' +
-        '--sw:' + rnd(18, 40).toFixed(0) + 'px;' +
-        '--o:' + rnd(0.4, 0.75).toFixed(2) + ';' +
-        '--b:' + (Math.random() < 0.7 ? 0 : rnd(0.3, 1)).toFixed(1) + 'px;' +
-        '--r:' + rnd(0, 360).toFixed(0) + 'deg;' +
-        '--rt:' + (Math.random() < 0.5 ? -1 : 1) * rnd(50, 140).toFixed(0) + 'deg' +
-        '"><i>' + leaf(pick()) + '</i></span>';
+      var d = rnd(26, 42), del = -rnd(0, d), sd = rnd(7, 11), sw = rnd(18, 40), o = rnd(0.4, 0.75);
+      var size = rnd(9, 17), r0 = rnd(0, 360), rt = (Math.random() < 0.5 ? -1 : 1) * rnd(50, 140);
+      var blur = lite || Math.random() < 0.7 ? 0 : rnd(0.3, 1), p = path();
+      css += '@keyframes ncF' + i + '{0%{transform:translate3d(' + f(p[0]) + 'vw,' + f(p[1]) + 'vh,0);opacity:0}12%{opacity:' + f(o, 2) + '}85%{opacity:' + f(o, 2) + '}100%{transform:translate3d(' + f(p[2]) + 'vw,' + f(p[3]) + 'vh,0);opacity:0}}' +
+        '@keyframes ncS' + i + '{0%{transform:translate3d(' + f(-sw) + 'px,0,0)}100%{transform:translate3d(' + f(sw) + 'px,0,0)}}' +
+        '@keyframes ncR' + i + '{0%{transform:rotate(' + f(r0, 0) + 'deg)}100%{transform:rotate(' + f(r0 + rt, 0) + 'deg)}}' +
+        '.nc-l' + i + '{width:' + f(size) + 'px;height:' + f(size) + 'px;animation-name:ncF' + i + ';animation-duration:' + f(d) + 's;animation-delay:' + f(del) + 's}' +
+        '.nc-l' + i + '>i{animation-name:ncS' + i + ';animation-duration:' + f(sd) + 's;animation-delay:' + f(del) + 's}' +
+        '.nc-l' + i + ' svg{animation-name:ncR' + i + ';animation-duration:' + f(d) + 's;animation-delay:' + f(del) + 's' + (blur ? ';filter:blur(' + f(blur) + 'px)' : '') + '}';
+      html += '<span class="nc-leaf nc-l' + i + '"><i>' + leaf(pick()) + '</i></span>';
     }
-    layer.innerHTML = html;
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var layer = document.createElement('div');
+    layer.className = 'nc-leaves'; layer.setAttribute('aria-hidden', 'true'); layer.innerHTML = html;
     document.body.insertBefore(layer, document.body.firstChild);
   };
   if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
