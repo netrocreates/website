@@ -136,9 +136,9 @@
     '.nc-leaves{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;contain:strict}' +
     '.nc-leaf{position:absolute;top:0;left:var(--x);width:var(--s);height:var(--s);opacity:0;will-change:transform,opacity;' +
       'animation:ncFall var(--d) linear var(--del) infinite}' +
-    '.nc-leaf>i{display:block;width:100%;height:100%;animation:ncSway var(--sd) ease-in-out var(--del) infinite alternate}' +
+    '.nc-leaf>i{display:block;width:100%;height:100%;animation:ncSway var(--sd) cubic-bezier(.37,0,.63,1) var(--del) infinite alternate}' +
     '.nc-leaf svg{display:block;width:100%;height:100%;filter:blur(var(--b));animation:ncSpin var(--d) linear var(--del) infinite}' +
-    '@keyframes ncFall{0%{transform:translate3d(0,-6vh,0);opacity:0}8%{opacity:var(--o)}88%{opacity:var(--o)}100%{transform:translate3d(0,106vh,0);opacity:0}}' +
+    '@keyframes ncFall{0%{transform:translate3d(0,-6vh,0);opacity:0}12%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate3d(0,106vh,0);opacity:0}}' +
     '@keyframes ncSway{0%{transform:translate3d(calc(var(--sw) * -1),0,0)}100%{transform:translate3d(var(--sw),0,0)}}' +
     '@keyframes ncSpin{0%{transform:rotate(var(--r))}100%{transform:rotate(calc(var(--r) + var(--rt)))}}' +
     '@media (prefers-reduced-motion: reduce){.nc-leaves{display:none}}';
@@ -163,18 +163,18 @@
     layer.className = 'nc-leaves'; layer.setAttribute('aria-hidden', 'true');
     var n = innerWidth <= 720 ? 12 : 18, html = '';
     for (var i = 0; i < n; i++) {
-      var d = rnd(12, 25);
+      var d = rnd(26, 42);
       html += '<span class="nc-leaf" style="' +
         '--x:' + rnd(2, 97).toFixed(1) + 'vw;' +
         '--s:' + rnd(9, 17).toFixed(1) + 'px;' +
         '--d:' + d.toFixed(1) + 's;' +
         '--del:-' + rnd(0, d).toFixed(1) + 's;' +            // negative delay: leaves already spread across the screen on load
-        '--sd:' + rnd(3.5, 6.5).toFixed(1) + 's;' +
-        '--sw:' + rnd(14, 46).toFixed(0) + 'px;' +
+        '--sd:' + rnd(7, 11).toFixed(1) + 's;' +
+        '--sw:' + rnd(18, 40).toFixed(0) + 'px;' +
         '--o:' + rnd(0.4, 0.75).toFixed(2) + ';' +
         '--b:' + (Math.random() < 0.7 ? 0 : rnd(0.3, 1)).toFixed(1) + 'px;' +
         '--r:' + rnd(0, 360).toFixed(0) + 'deg;' +
-        '--rt:' + (Math.random() < 0.5 ? -1 : 1) * rnd(120, 300).toFixed(0) + 'deg' +
+        '--rt:' + (Math.random() < 0.5 ? -1 : 1) * rnd(50, 140).toFixed(0) + 'deg' +
         '"><i>' + leaf(pick()) + '</i></span>';
     }
     layer.innerHTML = html;
